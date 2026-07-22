@@ -38,3 +38,21 @@ htmlcov/
 *.swp
 .DS_Store
 Thumbs.db
+
+# Phase prompt files
+one.md
+p6.md
+phase3.md
+phase3fe.md
+phase4bd.md
+phase4fe.md
+phase5b.md
+phase5fre.md
+phase6f.md
+phase7.md
+phase7fe.md
+phase8.md
+backend.md
+backend2.md
+frontend.md
+frontnd2.md
