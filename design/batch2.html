@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>AgentXray | Sessions</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+            font-size: 18px;
+        }
+
+        /* Custom scrollbar for high-density technical UI */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #0d0e12;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #262933;
+            border-radius: 3px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #3c494e;
+        }
+
+        @keyframes pulse-soft {
+
+            0%,
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+
+            50% {
+                opacity: 0.7;
+                transform: scale(0.98);
+            }
+        }
+
+        .animate-pulse-soft {
+            animation: pulse-soft 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+
+        .zebra-row:nth-child(even) {
+            background-color: rgba(255, 255, 255, 0.015);
+        }
+
+        .row-hover:hover {
+            background-color: rgba(164, 230, 255, 0.04);
+        }
+    </style>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-tertiary-fixed-variant": "#624000",
+                        "surface-bright": "#38393d",
+                        "on-primary-fixed-variant": "#004e60",
+                        "tertiary-container": "#feb127",
+                        "on-tertiary-fixed": "#291800",
+                        "on-primary": "#003543",
+                        "on-error": "#690005",
+                        "on-tertiary": "#442b00",
+                        "on-secondary-fixed-variant": "#005048",
+                        "tertiary-fixed-dim": "#ffba49",
+                        "error": "#ffb4ab",
+                        "surface-container": "#1f1f24",
+                        "on-secondary-fixed": "#00201c",
+                        "surface-container-highest": "#343439",
+                        "on-primary-fixed": "#001f28",
+                        "surface": "#121317",
+                        "secondary-fixed": "#71f8e4",
+                        "on-error-container": "#ffdad6",
+                        "primary": "#a4e6ff",
+                        "on-primary-container": "#00566a",
+                        "background": "#121317",
+                        "inverse-primary": "#00677f",
+                        "surface-container-high": "#292a2e",
+                        "on-surface-variant": "#bbc9cf",
+                        "surface-container-lowest": "#0d0e12",
+                        "tertiary-fixed": "#ffddb1",
+                        "on-secondary-container": "#003f38",
+                        "secondary-container": "#04b4a2",
+                        "outline-variant": "#3c494e",
+                        "primary-fixed-dim": "#4cd6ff",
+                        "outline": "#859399",
+                        "inverse-surface": "#e3e2e7",
+                        "surface-container-low": "#1a1b20",
+                        "secondary-fixed-dim": "#4fdbc8",
+                        "surface-tint": "#4cd6ff",
+                        "on-secondary": "#003731",
+                        "on-surface": "#e3e2e7",
+                        "surface-variant": "#343439",
+                        "surface-dim": "#121317",
+                        "primary-container": "#00d1ff",
+                        "on-background": "#e3e2e7",
+                        "error-container": "#93000a",
+                        "primary-fixed": "#b7eaff",
+                        "secondary": "#4fdbc8",
+                        "on-tertiary-container": "#6b4700",
+                        "tertiary": "#ffd59c",
+                        "inverse-on-surface": "#2f3035"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "stack-sm": "8px",
+                        "stack-lg": "24px",
+                        "margin-desktop": "24px",
+                        "unit": "4px",
+                        "stack-md": "16px",
+                        "margin-mobile": "16px",
+                        "stack-xs": "4px",
+                        "gutter": "16px"
+                    },
+                    "fontFamily": {
+                        "mono-label": ["JetBrains Mono"],
+                        "body-sm": ["Inter"],
+                        "mono-data": ["JetBrains Mono"],
+                        "body-md": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "headline-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "mono-label": ["11px", { "lineHeight": "14px", "fontWeight": "500" }],
+                        "body-sm": ["12px", { "lineHeight": "16px", "fontWeight": "400" }],
+                        "mono-data": ["13px", { "lineHeight": "18px", "fontWeight": "400" }],
+                        "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "headline-md": ["18px", { "lineHeight": "24px", "fontWeight": "600" }],
+                        "headline-lg": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.02em", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+
+<body class="bg-surface-container-lowest text-on-surface font-body-md overflow-hidden">
+    <!-- Shell: SideNavBar -->
+    <aside
+        class="fixed left-0 top-0 h-full flex flex-col z-40 h-screen w-64 border-r border-outline-variant bg-surface-container-low">
+        <div class="p-6">
+            <div class="font-headline-md text-headline-md font-bold text-primary dark:text-primary tracking-tight mb-1">
+                AgentXray</div>
+            <div class="text-on-surface-variant font-body-sm opacity-70">AI Observability</div>
+        </div>
+        <nav class="flex-1 px-3 space-y-1">
+            <a class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant dark:text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors duration-150"
+                href="#">
+                <span class="material-symbols-outlined">dashboard</span>
+                <span class="font-body-md">Dashboard</span>
+            </a>
+            <a class="flex items-center gap-3 px-3 py-2 rounded-lg text-primary dark:text-primary font-bold bg-surface-container-high border-r-2 border-primary"
+                href="#">
+                <span class="material-symbols-outlined">analytics</span>
+                <span class="font-body-md">Sessions</span>
+            </a>
+            <a class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant dark:text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors duration-150"
+                href="#">
+                <span class="material-symbols-outlined">payments</span>
+                <span class="font-body-md">Costs</span>
+            </a>
+            <a class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant dark:text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors duration-150"
+                href="#">
+                <span class="material-symbols-outlined">model_training</span>
+                <span class="font-body-md">Models</span>
+            </a>
+        </nav>
+        <div class="p-3 border-t border-outline-variant">
+            <button
+                class="w-full bg-primary text-on-primary font-bold py-2 rounded-lg mb-4 flex items-center justify-center gap-2 active:scale-[0.98] transition-transform">
+                <span class="material-symbols-outlined">add</span>
+                <span>New Trace</span>
+            </button>
+            <a class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant hover:text-on-surface transition-colors"
+The above content does NOT show the entire file contents. If you need to view any lines of the file which were not shown to complete your task, call this tool again to view those lines.

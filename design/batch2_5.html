@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-tertiary-fixed-variant": "#624000",
+                        "surface-bright": "#38393d",
+                        "on-primary-fixed-variant": "#004e60",
+                        "tertiary-container": "#feb127",
+                        "on-tertiary-fixed": "#291800",
+                        "on-primary": "#003543",
+                        "on-error": "#690005",
+                        "on-tertiary": "#442b00",
+                        "on-secondary-fixed-variant": "#005048",
+                        "tertiary-fixed-dim": "#ffba49",
+                        "error": "#ffb4ab",
+                        "surface-container": "#1f1f24",
+                        "on-secondary-fixed": "#00201c",
+                        "surface-container-highest": "#343439",
+                        "on-primary-fixed": "#001f28",
+                        "surface": "#121317",
+                        "secondary-fixed": "#71f8e4",
+                        "on-error-container": "#ffdad6",
+                        "primary": "#a4e6ff",
+                        "on-primary-container": "#00566a",
+                        "background": "#121317",
+                        "inverse-primary": "#00677f",
+                        "surface-container-high": "#292a2e",
+                        "on-surface-variant": "#bbc9cf",
+                        "surface-container-lowest": "#0d0e12",
+                        "tertiary-fixed": "#ffddb1",
+                        "on-secondary-container": "#003f38",
+                        "secondary-container": "#04b4a2",
+                        "outline-variant": "#3c494e",
+                        "primary-fixed-dim": "#4cd6ff",
+                        "outline": "#859399",
+                        "inverse-surface": "#e3e2e7",
+                        "surface-container-low": "#1a1b20",
+                        "secondary-fixed-dim": "#4fdbc8",
+                        "surface-tint": "#4cd6ff",
+                        "on-secondary": "#003731",
+                        "on-surface": "#e3e2e7",
+                        "surface-variant": "#343439",
+                        "surface-dim": "#121317",
+                        "primary-container": "#00d1ff",
+                        "on-background": "#e3e2e7",
+                        "error-container": "#93000a",
+                        "primary-fixed": "#b7eaff",
+                        "secondary": "#4fdbc8",
+                        "on-tertiary-container": "#6b4700",
+                        "tertiary": "#ffd59c",
+                        "inverse-on-surface": "#2f3035"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "stack-sm": "8px",
+                        "stack-lg": "24px",
+                        "margin-desktop": "24px",
+                        "unit": "4px",
+                        "stack-md": "16px",
+                        "margin-mobile": "16px",
+                        "stack-xs": "4px",
+                        "gutter": "16px"
+                    },
+                    "fontFamily": {
+                        "mono-label": ["JetBrains Mono"],
+                        "body-sm": ["Inter"],
+                        "mono-data": ["JetBrains Mono"],
+                        "body-md": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "headline-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "mono-label": ["11px", { "lineHeight": "14px", "fontWeight": "500" }],
+                        "body-sm": ["12px", { "lineHeight": "16px", "fontWeight": "400" }],
+                        "mono-data": ["13px", { "lineHeight": "18px", "fontWeight": "400" }],
+                        "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "headline-md": ["18px", { "lineHeight": "24px", "fontWeight": "600" }],
+                        "headline-lg": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.02em", "fontWeight": "600" }]
+                    }
+                },
+            },
+        }
+    </script>
+    <style>
+        body {
+            background-color: #121317;
+            color: #e3e2e7;
+        }
+
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #0d0e12;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #3c494e;
+        }
+
+        .finding-card:hover {
+            background-color: #1a1b20;
+        }
+    </style>
+</head>
+
+<body class="font-body-md text-body-md overflow-hidden">
+    <!-- Side Navigation Bar -->
+    <aside
+        class="fixed left-0 top-0 h-full flex flex-col z-40 h-screen w-64 border-r border-outline-variant bg-surface-container-lowest">
+        <div class="p-stack-md flex flex-col gap-stack-xs">
+            <div class="flex items-center gap-stack-sm mb-stack-lg px-unit">
+                <div class="w-8 h-8 bg-primary rounded flex items-center justify-center">
+                    <span class="material-symbols-outlined text-on-primary text-[20px]">troubleshoot</span>
+                </div>
+                <div>
+                    <h1 class="font-headline-md text-headline-md font-bold text-primary tracking-tight">AgentXray</h1>
+                    <p class="font-mono-label text-mono-label text-on-surface-variant/60 uppercase tracking-widest">AI
+                        Observability</p>
+                </div>
+            </div>
+            <button
+                class="flex items-center gap-3 px-3 py-2 w-full bg-primary-container text-on-primary-container font-semibold rounded-lg hover:brightness-110 transition-all mb-stack-md">
+                <span class="material-symbols-outlined">add</span>
+                <span>New Trace</span>
+            </button>
+            <nav class="flex flex-col gap-1">
+                <a class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors"
+                    href="#">
+                    <span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+                    <span>Dashboard</span>
+                </a>
+                <a class="flex items-center gap-3 px-3 py-2 rounded-lg text-primary font-bold bg-surface-container-high border-r-2 border-primary"
+                    href="#">
+                    <span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+                    <span>Sessions</span>
+                </a>
+                <a class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors"
+                    href="#">
+                    <span class="material-symbols-outlined" data-icon="payments">payments</span>
+                    <span>Costs</span>
+                </a>
+                <a class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors"
+                    href="#">
+                    <span class="material-symbols-outlined" data-icon="model_training">model_training</span>
+                    <span>Models</span>
+                </a>
+            </nav>
+        </div>
+        <div class="mt-auto p-stack-md border-t border-outline-variant/30">
+            <nav class="flex flex-col gap-1">
+                <a class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors"
+                    href="#">
+                    <span class="material-symbols-outlined" data-icon="settings">settings</span>
+                    <span>Settings</span>
+                </a>
+                <a class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors"
+                    href="#">
+                    <span class="material-symbols-outlined" data-icon="help">help</span>
+                    <span>Support</span>
+                </a>
+            </nav>
+        </div>
+    </aside>
+    <!-- Main Content Area -->
+    <main class="ml-64 flex flex-col h-screen bg-background">
+        <!-- Top Nav Bar -->
+        <header
+            class="h-14 w-full flex justify-between items-center px-margin-desktop bg-surface-dim border-b border-outline-variant sticky top-0 z-30">
+            <div class="flex items-center gap-stack-lg">
+                <h2 class="font-headline-md text-headline-md font-black text-on-surface">Session 248-A</h2>
+                <nav class="flex gap-stack-md h-14 items-center ml-stack-lg">
+                    <a class="text-on-surface-variant hover:text-on-surface font-mono-label text-mono-label px-2 h-full flex items-center"
+                        href="#">Overview</a>
+                    <a class="text-on-surface-variant hover:text-on-surface font-mono-label text-mono-label px-2 h-full flex items-center"
+                        href="#">Context</a>
+                    <a class="text-primary border-b-2 border-primary h-full flex items-center font-mono-label text-mono-label px-2"
+                        href="#">Findings</a>
+                </nav>
+            </div>
+            <div class="flex items-center gap-stack-md">
+                <button
+                    class="px-4 py-1.5 bg-surface-container-high border border-outline-variant text-on-surface rounded font-body-sm text-body-sm hover:bg-surface-container-highest transition-all flex items-center gap-2">
+                    <span class="material-symbols-outlined text-[18px]">file_download</span>
+                    Export
+                </button>
+                <button
+                    class="px-4 py-1.5 bg-primary text-on-primary rounded font-bold font-body-sm text-body-sm hover:brightness-110 active:scale-95 transition-all flex items-center gap-2">
+                    <span class="material-symbols-outlined text-[18px]">refresh</span>
+                    Recompute
+                </button>
+            </div>
+        </header>
+        <!-- Findings Scroll Area -->
+        <section class="flex-1 overflow-y-auto p-margin-desktop custom-scrollbar">
+            <div class="max-w-5xl mx-auto space-y-stack-lg pb-stack-lg">
+                <!-- High Severity Section -->
+                <div>
+                    <div class="flex items-center gap-2 mb-4">
+                        <div class="w-1.5 h-1.5 rounded-full bg-error"></div>
+                        <h3 class="font-mono-label text-mono-label text-error uppercase tracking-wider">High Severity
+                        </h3>
+                        <span class="bg-error/10 text-error px-1.5 py-0.5 rounded text-[10px] font-bold ml-2">2
+                            ISSUES</span>
+                    </div>
+                    <div class="space-y-stack-sm">
+                        <!-- Card 1 -->
+                        <div
+                            class="finding-card bg-surface-container-low border border-outline-variant border-l-4 border-l-error p-stack-md transition-colors">
+                            <div class="flex justify-between items-start mb-2">
+                                <h4 class="font-headline-md text-on-surface font-bold">README.md read 4 times</h4>
+                                <div class="text-right">
+                                    <span class="font-mono-data text-mono-data text-error">+ 12,400 tokens</span>
+                                    <p class="text-[10px] text-on-surface-variant uppercase">Potential Waste</p>
+                                </div>
+                            </div>
+                            <p class="text-on-surface-variant text-body-md mb-stack-md max-w-3xl">
+                                The agent is repeatedly reading the base README.md file in separate turns without any
+                                modifications detected in between. This consumes significant context window space.
+                            </p>
+                            <div class="bg-error/5 border border-error/20 rounded p-stack-md mb-stack-md">
+                                <div class="flex items-center gap-2 text-error mb-1">
+                                    <span class="material-symbols-outlined text-[16px]">lightbulb</span>
+                                    <span class="text-xs font-bold uppercase">Suggestion</span>
+                                </div>
+                                <p class="text-body-sm text-on-surface italic">Cache this file content in the global
+                                    context or provide a summary after the first read to reduce token consumption.</p>
+                            </div>
+                            <div class="flex justify-end">
+                                <button
+                                    class="px-3 py-1 text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high rounded text-xs transition-colors flex items-center gap-1.5">
+                                    <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+                                    Jump to event
+                                </button>
+                            </div>
+                        </div>
+                        <!-- Card 2 -->
+                        <div
+                            class="finding-card bg-surface-container-low border border-outline-variant border-l-4 border-l-error p-stack-md transition-colors">
+                            <div class="flex justify-between items-start mb-2">
+                                <h4 class="font-headline-md text-on-surface font-bold">Infinite Loop: Context Circular
+                                    Dependency</h4>
+                                <div class="text-right">
+                                    <span class="font-mono-data text-mono-data text-error">+ 8,200 tokens</span>
+                                    <p class="text-[10px] text-on-surface-variant uppercase">Potential Waste</p>
+                                </div>
+                            </div>
+                            <p class="text-on-surface-variant text-body-md mb-stack-md max-w-3xl">
+                                Trace detected a recursive thought pattern where the model is re-analyzing its own
+                                reasoning logs instead of the source code.
+                            </p>
+                            <div class="bg-error/5 border border-error/20 rounded p-stack-md mb-stack-md">
+                                <div class="flex items-center gap-2 text-error mb-1">
+                                    <span class="material-symbols-outlined text-[16px]">lightbulb</span>
+                                    <span class="text-xs font-bold uppercase">Suggestion</span>
+                                </div>
+                                <p class="text-body-sm text-on-surface italic">Truncate previous 'thought' blocks from
+                                    the prompt before re-sending context to the model.</p>
+                            </div>
+                            <div class="flex justify-end">
+                                <button
+                                    class="px-3 py-1 text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high rounded text-xs transition-colors flex items-center gap-1.5">
+                                    <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+                                    Jump to event
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Medium Severity Section -->
+                <div>
+                    <div class="flex items-center gap-2 mb-4">
+                        <div class="w-1.5 h-1.5 rounded-full bg-tertiary"></div>
+                        <h3 class="font-mono-label text-mono-label text-tertiary uppercase tracking-wider">Medium
+                            Severity</h3>
+                        <span class="bg-tertiary/10 text-tertiary px-1.5 py-0.5 rounded text-[10px] font-bold ml-2">1
+                            ISSUE</span>
+                    </div>
+                    <div
+                        class="finding-card bg-surface-container-low border border-outline-variant border-l-4 border-l-tertiary p-stack-md transition-colors">
+                        <div class="flex justify-between items-start mb-2">
+                            <h4 class="font-headline-md text-on-surface font-bold">Redundant Python Imports Check</h4>
+                            <div class="text-right">
+                                <span class="font-mono-data text-mono-data text-tertiary">+ 1,240 tokens</span>
+                                <p class="text-[10px] text-on-surface-variant uppercase">Potential Waste</p>
+                            </div>
+                        </div>
+                        <p class="text-on-surface-variant text-body-md mb-stack-md max-w-3xl">
+                            Model requested listing installed packages twice during the debugging flow.
+                        </p>
+                        <div class="bg-tertiary/5 border border-tertiary/20 rounded p-stack-md mb-stack-md">
+                            <div class="flex items-center gap-2 text-tertiary mb-1">
+                                <span class="material-symbols-outlined text-[16px]">lightbulb</span>
+                                <span class="text-xs font-bold uppercase">Suggestion</span>
+                            </div>
+                            <p class="text-body-sm text-on-surface italic">Initialize session with a system message
+                                containing the pre-verified environment state.</p>
+                        </div>
+                        <div class="flex justify-end">
+                            <button
+                                class="px-3 py-1 text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high rounded text-xs transition-colors flex items-center gap-1.5">
+                                <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+                                Jump to event
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <!-- Low Severity Section (Empty State Variant) -->
+                <div>
+                    <div class="flex items-center gap-2 mb-4">
+                        <div class="w-1.5 h-1.5 rounded-full bg-secondary"></div>
+                        <h3 class="font-mono-label text-mono-label text-secondary uppercase tracking-wider">Low Severity
+                        </h3>
+                        <span class="bg-secondary/10 text-secondary px-1.5 py-0.5 rounded text-[10px] font-bold ml-2">0
+                            ISSUES</span>
+                    </div>
+                    <div
+                        class="flex flex-col items-center justify-center py-stack-lg border border-dashed border-outline-variant rounded bg-surface-container-lowest/50">
+                        <div
+                            class="w-12 h-12 bg-secondary/10 text-secondary rounded-full flex items-center justify-center mb-3">
+                            <span class="material-symbols-outlined text-[28px]"
+                                style="font-variation-settings: 'FILL' 1;">check_circle</span>
+                        </div>
+                        <p class="text-on-surface font-bold">No waste findings</p>
+                        <p class="text-on-surface-variant text-body-sm">This session looks efficient! No low-priority
+                            optimization opportunities detected.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- Interactive Bottom Status -->
+        <footer
+            class="h-8 border-t border-outline-variant bg-surface-container-lowest px-margin-desktop flex items-center justify-between text-[10px] font-mono-label uppercase tracking-widest text-on-surface-variant">
+            <div class="flex gap-4">
+                <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-secondary"></span> System
+                    healthy</span>
+                <span>Trace ID: 77a1-ff42-99bc</span>
+            </div>
+            <div class="flex gap-4">
+                <span>Region: us-east-1</span>
+                <span>Latency: 142ms</span>
+            </div>
+        </footer>
+    </main>
+    <!-- Interactive Shader Background for depth -->
+
+    <script>
+        // Micro-interaction for recompute button
+        document.querySelector('button.bg-primary').addEventListener('click', function () {
+            const icon = this.querySelector('.material-symbols-outlined');
+            icon.classList.add('animate-spin');
+            const originalText = this.innerHTML;
+            this.innerHTML = `<span class="material-symbols-outlined text-[18px] animate-spin">refresh</span> Recomputing...`;
+            this.disabled = true;
+            this.classList.add('opacity-70');
+
+            setTimeout(() => {
+                this.innerHTML = originalText;
+                this.disabled = false;
+                this.classList.remove('opacity-70');
+                // Simple visual feedback: flash finding cards
+                document.querySelectorAll('.finding-card').forEach(card => {
+                    card.classList.add('brightness-125');
+                    setTimeout(() => card.classList.remove('brightness-125'), 300);
+                });
+            }, 1500);
+        });
+
+        // Handle Active Nav Styles for SideNav
+        const navLinks = document.querySelectorAll('aside nav a');
+        navLinks.forEach(link => {
+            link.addEventListener('click', (e) => {
+                navLinks.forEach(l => {
+                    l.classList.remove('text-primary', 'font-bold', 'bg-surface-container-high', 'border-r-2', 'border-primary');
+                    l.classList.add('text-on-surface-variant', 'hover:text-on-surface', 'hover:bg-surface-container-high');
+                });
+                link.classList.remove('text-on-surface-variant', 'hover:text-on-surface', 'hover:bg-surface-container-high');
+                link.classList.add('text-primary', 'font-bold', 'bg-surface-container-high', 'border-r-2', 'border-primary');
+            });
+        });
+    </script>
+</body>
+
+</html>

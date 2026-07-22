@@ -1,0 +1,65 @@
+@import "tailwindcss";
+
+@theme {
+  --color-background: #0d0e11;
+  --color-foreground: #e1e4ea;
+  --color-card: #161b22;
+  --color-card-hover: #21262d;
+  --color-border: #30363d;
+  --color-divider: #21262d;
+  --color-primary: #58a6ff;
+  --color-primary-hover: #1f6feb;
+  --color-muted: #8b949e;
+  --color-muted-darker: #484f58;
+  --color-success: #3fb950;
+  --color-warning: #d29922;
+  --color-danger: #f85149;
+  --color-danger-bg: rgba(248, 81, 73, 0.15);
+  --color-success-bg: rgba(63, 185, 80, 0.15);
+  --color-warning-bg: rgba(210, 153, 34, 0.15);
+
+  --font-sans: "Inter", "system-ui", "sans-serif";
+  --font-mono: "JetBrains Mono", "Fira Code", "monospace";
+}
+
+@utility bg-success-bg {
+  background-color: var(--color-success-bg);
+}
+
+@utility bg-danger-bg {
+  background-color: var(--color-danger-bg);
+}
+
+@utility bg-warning-bg {
+  background-color: var(--color-warning-bg);
+}
+
+@layer base {
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+}
+
+/* Custom scrollbars for dense DevTools feel */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0d0e11;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #30363d;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #484f58;
+}
+

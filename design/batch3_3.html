@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>AgentXray | Cross-Provider Comparison</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "error": "#ffb4ab",
+                        "inverse-on-surface": "#2f3035",
+                        "on-background": "#e3e2e7",
+                        "surface-container-lowest": "#0d0e12",
+                        "tertiary": "#ffd59c",
+                        "surface-bright": "#38393d",
+                        "secondary-container": "#04b4a2",
+                        "primary": "#a4e6ff",
+                        "on-error-container": "#ffdad6",
+                        "on-secondary-fixed-variant": "#005048",
+                        "error-container": "#93000a",
+                        "on-primary-fixed": "#001f28",
+                        "tertiary-fixed": "#ffddb1",
+                        "surface-container-low": "#1a1b20",
+                        "inverse-surface": "#e3e2e7",
+                        "on-tertiary-fixed": "#291800",
+                        "on-tertiary-fixed-variant": "#624000",
+                        "background": "#121317",
+                        "surface-container": "#1f1f24",
+                        "on-primary": "#003543",
+                        "on-tertiary-container": "#6b4700",
+                        "on-secondary-container": "#003f38",
+                        "outline": "#859399",
+                        "on-primary-fixed-variant": "#004e60",
+                        "inverse-primary": "#00677f",
+                        "on-secondary": "#003731",
+                        "on-surface-variant": "#bbc9cf",
+                        "on-error": "#690005",
+                        "surface-tint": "#4cd6ff",
+                        "surface": "#121317",
+                        "on-tertiary": "#442b00",
+                        "tertiary-fixed-dim": "#ffba49",
+                        "outline-variant": "#3c494e",
+                        "on-secondary-fixed": "#00201c",
+                        "surface-variant": "#343439",
+                        "surface-dim": "#121317",
+                        "surface-container-high": "#292a2e",
+                        "primary-container": "#00d1ff",
+                        "on-surface": "#e3e2e7",
+                        "secondary-fixed": "#71f8e4",
+                        "primary-fixed-dim": "#4cd6ff",
+                        "secondary-fixed-dim": "#4fdbc8",
+                        "tertiary-container": "#feb127",
+                        "surface-container-highest": "#343439",
+                        "primary-fixed": "#b7eaff",
+                        "secondary": "#4fdbc8",
+                        "on-primary-container": "#00566a"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "stack-lg": "24px",
+                        "gutter": "16px",
+                        "unit": "4px",
+                        "stack-xs": "4px",
+                        "stack-sm": "8px",
+                        "margin-desktop": "24px",
+                        "stack-md": "16px",
+                        "margin-mobile": "16px"
+                    },
+                    "fontFamily": {
+                        "mono-label": ["JetBrains Mono"],
+                        "headline-md": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "mono-data": ["JetBrains Mono"],
+                        "body-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "mono-label": ["11px", { "lineHeight": "14px", "fontWeight": "500" }],
+                        "headline-md": ["18px", { "lineHeight": "24px", "fontWeight": "600" }],
+                        "headline-lg": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+                        "body-sm": ["12px", { "lineHeight": "16px", "fontWeight": "400" }],
+                        "mono-data": ["13px", { "lineHeight": "18px", "fontWeight": "400" }],
+                        "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }]
+                    }
+                },
+            },
+        }
+    </script>
+    <style>
+        body {
+            background-color: #121317;
+            color: #e3e2e7;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+
+        .technical-grid {
+            background-size: 20px 20px;
+            background-image: linear-gradient(to right, #1f1f24 1px, transparent 1px),
+                linear-gradient(to bottom, #1f1f24 1px, transparent 1px);
+        }
+
+        .glass-panel {
+            background: rgba(22, 24, 29, 0.7);
+            backdrop-filter: blur(8px);
+            border: 1px solid #262933;
+        }
+    </style>
+</head>
+
+<body class="font-body-md text-body-md overflow-x-hidden">
+    <div class="flex h-screen w-full overflow-hidden">
+        <!-- SideNavBar -->
+        <aside
+            class="hidden md:flex flex-col h-full py-stack-md bg-surface-container-low border-r border-outline-variant w-64 shrink-0 z-50">
+            <div class="px-6 mb-8">
+                <div class="flex items-center gap-3">
+                    <div class="w-8 h-8 bg-primary rounded-sm flex items-center justify-center">
+                        <span class="material-symbols-outlined text-on-primary">radar</span>
+                    </div>
+                    <div>
+                        <h1 class="font-headline-md text-headline-md font-black text-on-surface tracking-tight">
+                            AgentXray</h1>
+                        <p class="text-on-surface-variant text-[10px] uppercase tracking-widest font-mono-label">
+                            Observability</p>
+                    </div>
+                </div>
+            </div>
+            <nav class="flex-1 space-y-1 px-3">
+                <a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-all duration-200 rounded"
+                    href="#">
+                    <span class="material-symbols-outlined text-[20px]" data-icon="dashboard">dashboard</span>
+                    <span class="font-body-md">Dashboard</span>
+                </a>
+                <a class="flex items-center gap-3 px-3 py-2 text-primary bg-surface-container-highest border-r-2 border-primary transition-all duration-200 rounded"
+                    href="#">
+                    <span class="material-symbols-outlined text-[20px]" data-icon="Timeline">timeline</span>
+                    <span class="font-body-md font-bold">Traces</span>
+                </a>
+                <a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-all duration-200 rounded"
+                    href="#">
+                    <span class="material-symbols-outlined text-[20px]" data-icon="analytics">analytics</span>
+                    <span class="font-body-md">Metrics</span>
+                </a>
+                <a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-all duration-200 rounded"
+                    href="#">
+                    <span class="material-symbols-outlined text-[20px]" data-icon="payments">payments</span>
+                    <span class="font-body-md">Costs</span>
+                </a>
+                <a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-all duration-200 rounded"
+                    href="#">
+                    <span class="material-symbols-outlined text-[20px]" data-icon="model_training">model_training</span>
+                    <span class="font-body-md">Models</span>
+                </a>
+            </nav>
+            <div class="px-3 mt-auto space-y-1">
+                <a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-all duration-200 rounded"
+                    href="#">
+                    <span class="material-symbols-outlined text-[20px]" data-icon="description">description</span>
+                    <span class="font-body-md">Documentation</span>
+                </a>
+                <a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-all duration-200 rounded"
+                    href="#">
+                    <span class="material-symbols-outlined text-[20px]"
+                        data-icon="contact_support">contact_support</span>
+                    <span class="font-body-md">Support</span>
+                </a>
+            </div>
+        </aside>
+        <!-- Main Content Area -->
+        <main class="flex-1 overflow-y-auto technical-grid relative">
+            <!-- TopAppBar -->
+            <header
+                class="flex items-center justify-between px-margin-desktop h-16 w-full z-50 bg-background border-b border-outline-variant sticky top-0">
+                <div class="flex items-center gap-4">
+                    <span class="material-symbols-outlined text-primary cursor-pointer"
+                        data-icon="arrow_back">arrow_back</span>
+                    <h2 class="font-headline-md text-headline-md font-bold text-primary">Trace Comparison</h2>
+                </div>
+                <div class="flex items-center gap-6">
+                    <div
+                        class="flex items-center gap-2 px-3 py-1 bg-surface-container rounded border border-outline-variant">
+                        <span class="material-symbols-outlined text-[16px] text-on-surface-variant"
+                            data-icon="search">search</span>
+                        <input class="bg-transparent border-none focus:ring-0 text-body-sm w-48"
+                            placeholder="Search traces..." type="text" />
+                    </div>
+                    <div class="flex items-center gap-4 text-on-surface-variant">
+                        <span
+                            class="material-symbols-outlined cursor-pointer hover:bg-surface-container-highest transition-colors p-1 rounded"
+                            data-icon="notifications">notifications</span>
+                        <span
+                            class="material-symbols-outlined cursor-pointer hover:bg-surface-container-highest transition-colors p-1 rounded"
+                            data-icon="settings">settings</span>
+                        <span
+                            class="material-symbols-outlined cursor-pointer hover:bg-surface-container-highest transition-colors p-1 rounded"
+                            data-icon="help">help</span>
+                        <div class="w-8 h-8 rounded-full overflow-hidden border border-outline-variant">
+                            <img class="w-full h-full object-cover"
+                                data-alt="Close-up portrait of a technical user avatar for a dashboard, subtle lighting, futuristic UI background, professional photography style."
+                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuBwdkwGFpzTSVB3x6zlHVfeGaUb_U0LZBoGcQGCJ6Y-kF2uywtHrjtAU4c9jtNij1T2xb2cukXDY1abcknoyNjx_IuvyfdOp6Mdm9-ZA-M4rXRwRjEXE_ifS8C086tyHhpalUkCWam0MxYHFDIZXpSTHDY1GhHmHBXOzYZeH-NTZ-3lYlWbbc1AQv18iml3TIl_qTC7PnVRLxHC2orVHvErIB938T6kyOBy6zzJ_88cHJKpcmwFOZ0" />
+                        </div>
+                    </div>
+                </div>
+            </header>
+            <div class="p-8 max-w-7xl mx-auto space-y-8">
+                <!-- Highlighted Banner -->
+                <section
+                    class="relative overflow-hidden glass-panel p-6 rounded-lg border-2 border-primary/30 bg-primary/5 flex items-center justify-between">
+                    <div class="flex items-center gap-4">
+                        <div class="flex -space-x-3">
+                            <div
+                                class="w-12 h-12 rounded-full bg-[#D97757] border-4 border-background flex items-center justify-center text-white font-bold text-xs shadow-xl">
+                                CL</div>
+                            <div
+                                class="w-12 h-12 rounded-full bg-[#74AA9C] border-4 border-background flex items-center justify-center text-white font-bold text-xs shadow-xl">
+                                GPT</div>
+                        </div>
+                        <div>
+                            <h3 class="text-headline-lg font-headline-lg tracking-tight text-on-surface">Comparing
+                                Anthropic (Claude 3.5 Sonnet) vs OpenAI (GPT-4o) on this task</h3>
+                            <p
+                                class="text-on-surface-variant font-mono-label uppercase mt-1 tracking-widest text-[10px]">
+                                Session ID: COMP-8821-XRT-992</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <span
+                            class="px-3 py-1 rounded bg-secondary-container/20 text-secondary text-[11px] font-mono-label border border-secondary/30">VALIDATED</span>
+                        <span
+                            class="px-3 py-1 rounded bg-surface-container-highest text-on-surface-variant text-[11px] font-mono-label border border-outline-variant">T-72ms
+                            LATENCY</span>
+                    </div>
+                </section>
+                <!-- Comparison Cards Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- Anthropic Card -->
+                    <div
+                        class="glass-panel rounded-lg border-t-4 border-t-[#D97757] p-6 space-y-6 relative overflow-hidden">
+                        <div class="absolute top-0 right-0 p-4 opacity-10">
+                            <span class="material-symbols-outlined text-[64px]"
+                                data-icon="auto_awesome">auto_awesome</span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center gap-3">
+                                <div class="bg-[#D97757]/20 text-[#D97757] p-2 rounded">
+                                    <span class="material-symbols-outlined" data-icon="neurology">neurology</span>
+                                </div>
+                                <div>
+                                    <h4 class="font-headline-md text-[#D97757]">Anthropic</h4>
+                                    <p class="text-body-sm text-on-surface-variant">Claude 3.5 Sonnet</p>
+                                </div>
+                            </div>
+                            <span
+                                class="font-mono-data text-[#D97757] bg-[#D97757]/10 px-2 py-1 rounded text-xs border border-[#D97757]/20">0.92
+                                Confidence</span>
+                        </div>
+                        <div class="grid grid-cols-2 gap-4">
+                            <div class="p-3 bg-surface-container-lowest border border-outline-variant rounded">
+                                <p class="text-[10px] font-mono-label text-on-surface-variant uppercase mb-1">Total
+                                    Tokens</p>
+                                <p class="text-headline-md font-mono-data text-on-surface">1,420</p>
+                            </div>
+                            <div class="p-3 bg-surface-container-lowest border border-outline-variant rounded">
+                                <p class="text-[10px] font-mono-label text-on-surface-variant uppercase mb-1">Total Cost
+                                </p>
+                                <p class="text-headline-md font-mono-data text-on-surface">$0.00426</p>
+                            </div>
+                            <div class="p-3 bg-surface-container-lowest border border-outline-variant rounded">
+                                <p class="text-[10px] font-mono-label text-on-surface-variant uppercase mb-1">Wasted %
+                                </p>
+                                <p class="text-headline-md font-mono-data text-error">12.4%</p>
+                            </div>
+                            <div class="p-3 bg-surface-container-lowest border border-outline-variant rounded">
+                                <p class="text-[10px] font-mono-label text-on-surface-variant uppercase mb-1">Latency
+                                </p>
+                                <p class="text-headline-md font-mono-data text-on-surface">1.82s</p>
+                            </div>
+                        </div>
+                        <div class="pt-4 border-t border-outline-variant/30">
+                            <p class="text-[10px] font-mono-label text-on-surface-variant uppercase mb-2">Usage
+                                Breakdown</p>
+                            <div class="w-full bg-surface-container-highest h-2 rounded overflow-hidden flex">
+                                <div class="bg-[#D97757] h-full" style="width: 70%"></div>
+                                <div class="bg-[#D97757]/40 h-full" style="width: 20%"></div>
+                                <div class="bg-error/40 h-full" style="width: 10%"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- OpenAI Card -->
+                    <div
+                        class="glass-panel rounded-lg border-t-4 border-t-[#74AA9C] p-6 space-y-6 relative overflow-hidden">
+                        <div class="absolute top-0 right-0 p-4 opacity-10">
+                            <span class="material-symbols-outlined text-[64px]" data-icon="bolt">bolt</span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center gap-3">
+                                <div class="bg-[#74AA9C]/20 text-[#74AA9C] p-2 rounded">
+                                    <span class="material-symbols-outlined" data-icon="smart_toy">smart_toy</span>
+                                </div>
+                                <div>
+                                    <h4 class="font-headline-md text-[#74AA9C]">OpenAI</h4>
+                                    <p class="text-body-sm text-on-surface-variant">GPT-4o</p>
+                                </div>
+                            </div>
+                            <span
+                                class="font-mono-data text-[#74AA9C] bg-[#74AA9C]/10 px-2 py-1 rounded text-xs border border-[#74AA9C]/20">0.89
+                                Confidence</span>
+                        </div>
+                        <div class="grid grid-cols-2 gap-4">
+                            <div class="p-3 bg-surface-container-lowest border border-outline-variant rounded">
+                                <p class="text-[10px] font-mono-label text-on-surface-variant uppercase mb-1">Total
+                                    Tokens</p>
+                                <p class="text-headline-md font-mono-data text-on-surface">1,180</p>
+                            </div>
+                            <div class="p-3 bg-surface-container-lowest border border-outline-variant rounded">
+                                <p class="text-[10px] font-mono-label text-on-surface-variant uppercase mb-1">Total Cost
+                                </p>
+                                <p class="text-headline-md font-mono-data text-on-surface">$0.00354</p>
+                            </div>
+                            <div class="p-3 bg-surface-container-lowest border border-outline-variant rounded">
+                                <p class="text-[10px] font-mono-label text-on-surface-variant uppercase mb-1">Wasted %
+                                </p>
+                                <p class="text-headline-md font-mono-data text-secondary-fixed">4.2%</p>
+                            </div>
+                            <div class="p-3 bg-surface-container-lowest border border-outline-variant rounded">
+                                <p class="text-[10px] font-mono-label text-on-surface-variant uppercase mb-1">Latency
+                                </p>
+                                <p class="text-headline-md font-mono-data text-on-surface">1.15s</p>
+                            </div>
+                        </div>
+                        <div class="pt-4 border-t border-outline-variant/30">
+                            <p class="text-[10px] font-mono-label text-on-surface-variant uppercase mb-2">Usage
+                                Breakdown</p>
+                            <div class="w-full bg-surface-container-highest h-2 rounded overflow-hidden flex">
+                                <div class="bg-[#74AA9C] h-full" style="width: 85%"></div>
+                                <div class="bg-[#74AA9C]/40 h-full" style="width: 10%"></div>
+                                <div class="bg-error/40 h-full" style="width: 5%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Delta Row -->
+                <section
+                    class="glass-panel rounded-lg p-6 bg-surface-container-lowest border-dashed border-2 border-outline-variant">
+                    <div class="flex items-center justify-between mb-6">
+                        <h5 class="text-headline-md font-bold text-primary flex items-center gap-2">
+                            <span class="material-symbols-outlined" data-icon="difference">difference</span>
+                            Comparative Efficiency Delta
+                        </h5>
+                        <p class="text-body-sm italic text-on-surface-variant">Cost difference reflects both usage and
+                            per-token pricing differences between providers.</p>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                        <div class="flex items-center gap-4">
+                            <div
+                                class="w-12 h-12 rounded-full bg-secondary-fixed/10 border border-secondary-fixed/30 flex items-center justify-center">
+                                <span class="material-symbols-outlined text-secondary-fixed"
+                                    data-icon="trending_down">trending_down</span>
+                            </div>
+                            <div>
+                                <p class="text-[10px] font-mono-label text-on-surface-variant uppercase">Cost Delta</p>
+                                <div class="flex items-baseline gap-2">
+                                    <span class="text-headline-lg font-mono-data text-secondary-fixed">-16.9%</span>
+                                    <span class="text-body-sm text-on-surface-variant">favoring GPT-4o</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-4 border-x border-outline-variant/30 px-8">
+                            <div
+                                class="w-12 h-12 rounded-full bg-secondary-fixed/10 border border-secondary-fixed/30 flex items-center justify-center">
+                                <span class="material-symbols-outlined text-secondary-fixed"
+                                    data-icon="vertical_align_bottom">vertical_align_bottom</span>
+                            </div>
+                            <div>
+                                <p class="text-[10px] font-mono-label text-on-surface-variant uppercase">Token Density
+                                </p>
+                                <div class="flex items-baseline gap-2">
+                                    <span class="text-headline-lg font-mono-data text-secondary-fixed">-240</span>
+                                    <span class="text-body-sm text-on-surface-variant">tokens/request</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <div
+                                class="w-12 h-12 rounded-full bg-primary/10 border border-primary/30 flex items-center justify-center">
+                                <span class="material-symbols-outlined text-primary"
+                                    data-icon="shutter_speed">shutter_speed</span>
+                            </div>
+                            <div>
+                                <p class="text-[10px] font-mono-label text-on-surface-variant uppercase">Response Speed
+                                </p>
+                                <div class="flex items-baseline gap-2">
+                                    <span class="text-headline-lg font-mono-data text-on-surface">36.8%</span>
+                                    <span class="text-body-sm text-on-surface-variant">faster cycles</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                <!-- File Overlap Section (Bento Grid Style) -->
+                <section class="space-y-4">
+                    <h5 class="text-headline-md font-bold text-on-surface px-1">Context File Distribution</h5>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <!-- Common Files -->
+                        <div class="glass-panel p-5 rounded-lg border border-primary/20">
+                            <div class="flex items-center justify-between mb-4">
+                                <div class="flex items-center gap-2">
+                                    <span class="material-symbols-outlined text-primary"
+                                        data-icon="dataset">dataset</span>
+                                    <span class="text-headline-md font-headline-md">Shared Context</span>
+                                </div>
+                                <span
+                                    class="font-mono-label text-[10px] bg-primary/10 text-primary px-2 py-0.5 rounded">12
+                                    FILES</span>
+                            </div>
+                            <ul class="space-y-2">
+                                <li
+                                    class="flex items-center justify-between p-2 bg-surface-container rounded group hover:bg-surface-container-high transition-colors">
+                                    <div class="flex items-center gap-2 overflow-hidden">
+                                        <span class="material-symbols-outlined text-on-surface-variant text-[16px]"
+                                            data-icon="description">description</span>
+                                        <span class="font-mono-data text-[12px] truncate">api_endpoints.json</span>
+                                    </div>
+                                    <span
+                                        class="text-[10px] font-mono-data text-on-surface-variant opacity-0 group-hover:opacity-100">4.2kb</span>
+                                </li>
+                                <li
+                                    class="flex items-center justify-between p-2 bg-surface-container rounded group hover:bg-surface-container-high transition-colors">
+                                    <div class="flex items-center gap-2 overflow-hidden">
+                                        <span class="material-symbols-outlined text-on-surface-variant text-[16px]"
+                                            data-icon="description">description</span>
+                                        <span class="font-mono-data text-[12px] truncate">user_schema.prisma</span>
+                                    </div>
+                                    <span
+                                        class="text-[10px] font-mono-data text-on-surface-variant opacity-0 group-hover:opacity-100">12.1kb</span>
+                                </li>
+                                <li
+                                    class="flex items-center justify-between p-2 bg-surface-container rounded group hover:bg-surface-container-high transition-colors">
+                                    <div class="flex items-center gap-2 overflow-hidden">
+                                        <span class="material-symbols-outlined text-on-surface-variant text-[16px]"
+                                            data-icon="description">description</span>
+                                        <span class="font-mono-data text-[12px] truncate">auth_service.ts</span>
+                                    </div>
+                                    <span
+                                        class="text-[10px] font-mono-data text-on-surface-variant opacity-0 group-hover:opacity-100">8.9kb</span>
+                                </li>
+                            </ul>
+                        </div>
+                        <!-- Provider A Only -->
+                        <div class="glass-panel p-5 rounded-lg border border-[#D97757]/20">
+                            <div class="flex items-center justify-between mb-4">
+                                <div class="flex items-center gap-2">
+                                    <span class="material-symbols-outlined text-[#D97757]"
+                                        data-icon="account_tree">account_tree</span>
+                                    <span class="text-headline-md font-headline-md text-[#D97757]">Claude Only</span>
+                                </div>
+                                <span
+                                    class="font-mono-label text-[10px] bg-[#D97757]/10 text-[#D97757] px-2 py-0.5 rounded">4
+                                    FILES</span>
+                            </div>
+                            <ul class="space-y-2">
+                                <li
+                                    class="flex items-center justify-between p-2 bg-surface-container rounded group hover:bg-surface-container-high transition-colors">
+                                    <div class="flex items-center gap-2 overflow-hidden">
+                                        <span class="material-symbols-outlined text-[#D97757] text-[16px]"
+                                            data-icon="description">description</span>
+                                        <span class="font-mono-data text-[12px] truncate">anthropic_config.yaml</span>
+                                    </div>
+                                    <span
+                                        class="text-[10px] font-mono-data text-on-surface-variant opacity-0 group-hover:opacity-100">1.2kb</span>
+                                </li>
+                                <li
+                                    class="flex items-center justify-between p-2 bg-surface-container rounded group hover:bg-surface-container-high transition-colors">
+                                    <div class="flex items-center gap-2 overflow-hidden">
+                                        <span class="material-symbols-outlined text-[#D97757] text-[16px]"
+                                            data-icon="description">description</span>
+                                        <span class="font-mono-data text-[12px] truncate">system_prompt_v3.md</span>
+                                    </div>
+                                    <span
+                                        class="text-[10px] font-mono-data text-on-surface-variant opacity-0 group-hover:opacity-100">18.4kb</span>
+                                </li>
+                                <li
+                                    class="flex items-center justify-between p-2 bg-surface-container rounded group hover:bg-surface-container-high transition-colors">
+                                    <div class="flex items-center gap-2 overflow-hidden text-on-surface-variant italic">
+                                        <span class="text-[12px]">+ 2 more files</span>
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+                        <!-- Provider B Only -->
+                        <div class="glass-panel p-5 rounded-lg border border-[#74AA9C]/20">
+                            <div class="flex items-center justify-between mb-4">
+                                <div class="flex items-center gap-2">
+                                    <span class="material-symbols-outlined text-[#74AA9C]" data-icon="hub">hub</span>
+                                    <span class="text-headline-md font-headline-md text-[#74AA9C]">GPT-4o Only</span>
+                                </div>
+                                <span
+                                    class="font-mono-label text-[10px] bg-[#74AA9C]/10 text-[#74AA9C] px-2 py-0.5 rounded">3
+                                    FILES</span>
+                            </div>
+                            <ul class="space-y-2">
+                                <li
+                                    class="flex items-center justify-between p-2 bg-surface-container rounded group hover:bg-surface-container-high transition-colors">
+                                    <div class="flex items-center gap-2 overflow-hidden">
+                                        <span class="material-symbols-outlined text-[#74AA9C] text-[16px]"
+                                            data-icon="description">description</span>
+                                        <span class="font-mono-data text-[12px] truncate">openai_functions.json</span>
+                                    </div>
+                                    <span
+                                        class="text-[10px] font-mono-data text-on-surface-variant opacity-0 group-hover:opacity-100">3.5kb</span>
+                                </li>
+                                <li
+                                    class="flex items-center justify-between p-2 bg-surface-container rounded group hover:bg-surface-container-high transition-colors">
+                                    <div class="flex items-center gap-2 overflow-hidden">
+                                        <span class="material-symbols-outlined text-[#74AA9C] text-[16px]"
+                                            data-icon="description">description</span>
+                                        <span class="font-mono-data text-[12px] truncate">embedding_logic.ts</span>
+                                    </div>
+                                    <span
+                                        class="text-[10px] font-mono-data text-on-surface-variant opacity-0 group-hover:opacity-100">5.1kb</span>
+                                </li>
+                                <li
+                                    class="flex items-center justify-between p-2 bg-surface-container rounded group hover:bg-surface-container-high transition-colors">
+                                    <div class="flex items-center gap-2 overflow-hidden text-on-surface-variant italic">
+                                        <span class="text-[12px]">+ 1 more file</span>
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </section>
+                <!-- Micro-interaction Log -->
+                <div
+                    class="p-4 bg-surface-container-lowest border border-outline-variant rounded-lg font-mono-data text-on-surface-variant text-[11px] h-32 overflow-y-auto">
+                    <div class="flex items-center gap-2 opacity-50"><span class="text-primary">[SYSTEM]</span>
+                        Comparison engine initialized...</div>
+                    <div class="flex items-center gap-2"><span class="text-primary">[SYSTEM]</span> Loading trace
+                        COMP-8821-XRT-992... DONE</div>
+                    <div class="flex items-center gap-2"><span class="text-secondary">[METRIC]</span> Delta calculated:
+                        16.9% cost variance detected.</div>
+                    <div class="flex items-center gap-2"><span class="text-tertiary">[WARN]</span> Claude 3.5 showing
+                        higher input token redundancy in context files.</div>
+                    <div class="flex items-center gap-2"><span class="text-primary">[SYSTEM]</span> Ready for deep dive
+                        analysis.</div>
+                </div>
+            </div>
+        </main>
+    </div>
+    <!-- Mobile BottomNavBar -->
+    <nav
+        class="md:hidden fixed bottom-0 left-0 right-0 h-16 bg-surface-container-low border-t border-outline-variant flex items-center justify-around px-4 z-[100]">
+        <button class="flex flex-col items-center justify-center gap-1 text-on-surface-variant">
+            <span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+            <span class="text-[10px]">Home</span>
+        </button>
+        <button class="flex flex-col items-center justify-center gap-1 text-primary">
+            <span class="material-symbols-outlined" data-icon="Timeline">timeline</span>
+            <span class="text-[10px] font-bold">Traces</span>
+        </button>
+        <button class="flex flex-col items-center justify-center gap-1 text-on-surface-variant">
+            <span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+            <span class="text-[10px]">Metrics</span>
+        </button>
+        <button class="flex flex-col items-center justify-center gap-1 text-on-surface-variant">
+            <span class="material-symbols-outlined" data-icon="settings">settings</span>
+            <span class="text-[10px]">Settings</span>
+        </button>
+    </nav>
+    <script>
+        // Micro-interactions and Lightweight Atmospheric Effects
+        document.addEventListener('DOMContentLoaded', () => {
+            const cards = document.querySelectorAll('.glass-panel');
+            cards.forEach(card => {
+                card.addEventListener('mousemove', (e) => {
+                    const rect = card.getBoundingClientRect();
+                    const x = e.clientX - rect.left;
+                    const y = e.clientY - rect.top;
+                    card.style.setProperty('--mouse-x', `${x}px`);
+                    card.style.setProperty('--mouse-y', `${y}px`);
+                });
+            });
+
+            // Simulate log scrolling
+            const logBox = document.querySelector('.overflow-y-auto.h-32');
+            setInterval(() => {
+                const logs = [
+                    "Checking token normalization for Claude...",
+                    "Comparing GPT-4o function call overhead...",
+                    "Re-indexing shared file context layer...",
+                    "Updating cost projections based on Tier 2 pricing..."
+                ];
+                const newLog = document.createElement('div');
+                newLog.className = 'flex items-center gap-2 opacity-80';
+                newLog.innerHTML = `<span class="text-primary">[DEBUG]</span> ${logs[Math.floor(Math.random() * logs.length)]}`;
+                logBox.appendChild(newLog);
+                logBox.scrollTop = logBox.scrollHeight;
+                if (logBox.children.length > 20) logBox.removeChild(logBox.firstChild);
+            }, 5000);
+        });
+    </script>
+</body>
+
+</html>
