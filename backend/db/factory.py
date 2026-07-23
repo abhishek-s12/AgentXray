@@ -8,8 +8,11 @@ def get_global_postgres_backend() -> StorageBackend:
     """Returns the singleton PostgresBackend instance."""
     global _global_postgres_backend
     if _global_postgres_backend is None:
-        from db.postgres_backend import PostgresBackend
-        _global_postgres_backend = PostgresBackend(settings.database_url or "")
+        from plugins.registry import plugin_registry
+        backend_class = plugin_registry.storage_backends.get("postgres")
+        if not backend_class:
+            raise RuntimeError("Postgres storage backend plugin not found in registry")
+        _global_postgres_backend = backend_class(settings.database_url or "")
     return _global_postgres_backend
 
 def close_storage_backend() -> None:
@@ -21,16 +24,23 @@ def close_storage_backend() -> None:
 
 def get_repository() -> Generator[StorageBackend, None, None]:
     """
-    FastAPI dependency yielding the configured StorageBackend implementation.
-    Yields request-scoped SqliteBackend to avoid cross-thread SQLite sharing issues,
-    or the singleton PostgresBackend utilizing a thread-safe connection pool.
+    FastAPI dependency yielding the configured StorageBackend implementation from PluginRegistry.
     """
-    if settings.storage_backend == "postgres":
+    from plugins.registry import plugin_registry
+    backend_name = settings.storage_backend
+    backend_class = plugin_registry.storage_backends.get(backend_name)
+    if not backend_class:
+        raise RuntimeError(f"Storage backend plugin '{backend_name}' not found in registry")
+
+    if backend_name == "postgres":
         yield get_global_postgres_backend()
-    else:
-        from db.sqlite_backend import SqliteBackend, get_db_connection
+    elif backend_name == "sqlite":
+        from db.sqlite_backend import get_db_connection
         conn = get_db_connection()
         try:
-            yield SqliteBackend(conn)
+            yield backend_class(conn)
         finally:
             conn.close()
+    else:
+        yield backend_class(settings.database_url or "")
+

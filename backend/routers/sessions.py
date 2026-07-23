@@ -54,3 +54,36 @@ def get_session_summary(
     Returns aggregated metrics and top wasted files for a session.
     """
     return repo.get_session_summary(session_id)
+
+
+@router.get("/{session_id}/visualizations/{plugin_name}")
+def get_session_visualization(
+    session_id: str,
+    plugin_name: str,
+    repo: StorageBackend = Depends(get_repository)
+):
+    """
+    Passthrough endpoint for visualization plugins.
+    """
+    from fastapi import HTTPException
+    from plugins.registry import plugin_registry
+    from db.sqlite_backend import SessionNotFoundError
+
+    if not repo.session_exists(session_id):
+        raise SessionNotFoundError(session_id)
+
+    plugin = plugin_registry.visualizations.get(plugin_name)
+    if not plugin:
+        raise HTTPException(
+            status_code=404,
+            detail=f"Visualization plugin '{plugin_name}' not found."
+        )
+
+    try:
+        return plugin.compute_data(session_id, repo=repo)
+    except Exception as e:
+        raise HTTPException(
+            status_code=500,
+            detail=f"Visualization plugin '{plugin_name}' failed: {e}"
+        )
+

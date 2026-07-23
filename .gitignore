@@ -19,6 +19,8 @@ __pycache__/
 htmlcov/
 .mypy_cache/
 .tox/
+*.egg-info/
+
 
 # Local databases & settings
 .agentxray/
@@ -56,3 +58,13 @@ backend.md
 backend2.md
 frontend.md
 frontnd2.md
+phase9.txt
+phase10.md
+
+# Rust build artifacts
+target/
+target-cli/
+**/target/
+**/target-cli/
+Cargo.lock
+

@@ -2,9 +2,10 @@ import json
 import pytest
 
 def test_export_endpoint_unsupported_format(client):
-    res = client.get("/sessions/session-1/export?format=csv")
+    res = client.get("/sessions/session-1/export?format=pdf")
     assert res.status_code == 400
     assert res.json()["error"] == "ValidationError"
+
 
 
 def test_export_endpoint_missing_session(client):

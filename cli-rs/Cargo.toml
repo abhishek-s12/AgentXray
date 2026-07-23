@@ -1,0 +1,67 @@
+[package]
+name = "agentxray"
+version = "1.0.0"
+edition = "2021"
+
+# See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
+
+[dependencies]
+# command/argument parsing
+clap = { version = "4.4", features = ["derive"] }
+
+# async runtime
+tokio = { version = "1.35", features = ["full"] }
+
+# HTTP client
+reqwest = { version = "0.11", features = ["json"] }
+
+# request/response serialization
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+
+# WebSocket client
+tokio-tungstenite = { version = "0.21", features = ["rustls-tls-webpki-roots"] }
+futures-util = "0.3"
+
+# terminal UI for replay
+ratatui = "0.26"
+crossterm = "0.27"
+
+# colored output/badges
+console = "0.15"
+
+# table rendering
+comfy-table = "7.1"
+
+# cross-platform directories
+directories = "5.0"
+
+# config file format
+toml = "0.8"
+
+# interactive prompts
+dialoguer = "0.11"
+
+# URL utilities
+url = "2.5"
+urlencoding = "2.1"
+
+
+# error handling
+anyhow = "1.0"
+thiserror = "1.0"
+
+[dev-dependencies]
+# command assertion
+assert_cmd = "2.0"
+predicates = "3.0"
+
+# mock server for testing
+wiremock = "0.5"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+strip = true
+panic = "abort"

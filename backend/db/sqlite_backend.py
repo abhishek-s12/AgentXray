@@ -50,6 +50,8 @@ def get_db_connection() -> sqlite3.Connection:
 from db.base import StorageBackend
 
 class SqliteBackend(StorageBackend):
+    PLUGIN_API_VERSION = "1.0"
+
     def __init__(self, conn: sqlite3.Connection):
         self.conn = conn
 

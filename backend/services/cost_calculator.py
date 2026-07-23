@@ -11,6 +11,43 @@ def get_cost(
     reasoning_tokens: Optional[int]
 ) -> float:
     """
+    Checks if a provider plugin is registered. If so, calls its estimate_cost method.
+    Otherwise, falls back to the database-driven lookup.
+    """
+    from plugins.registry import plugin_registry
+    import logging
+    cost_logger = logging.getLogger("agentxray.cost")
+
+    plugin = plugin_registry.providers.get(provider)
+    if plugin:
+        try:
+            return plugin.estimate_cost(
+                model=model or "default",
+                tokens_in=tokens_in,
+                tokens_out=tokens_out,
+                reasoning_tokens=reasoning_tokens,
+                db_conn=conn,
+                timestamp=timestamp
+            )
+        except Exception as e:
+            cost_logger.error(
+                f"Error in estimate_cost for provider plugin '{provider}': {e}. Falling back to DB lookup.",
+                exc_info=True
+            )
+            # Fall through to db-based calculation on error
+
+    return get_cost_from_db(conn, provider, model, timestamp, tokens_in, tokens_out, reasoning_tokens)
+
+def get_cost_from_db(
+    conn: Any,
+    provider: str,
+    model: Optional[str],
+    timestamp: int,
+    tokens_in: int,
+    tokens_out: int,
+    reasoning_tokens: Optional[int]
+) -> float:
+    """
     Looks up provider_pricing for the given provider + model where effective_from <= timestamp,
     taking the most recent matching row.
     Falls back to a default rate for unknown/custom providers.
@@ -21,6 +58,7 @@ def get_cost(
         return _calculate(row, tokens_in, tokens_out, reasoning_tokens)
 
     cursor = conn.cursor()
+
     # 1. Try to find the specific model pricing
     if model:
         cursor.execute(

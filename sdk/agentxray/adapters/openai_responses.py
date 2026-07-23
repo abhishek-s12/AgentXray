@@ -16,37 +16,72 @@ def track_openai_response(
     if client is None:
         client = AgentXrayClient()
 
-    # Extract model
-    if hasattr(openai_response, "model"):
-        model = openai_response.model
-    elif isinstance(openai_response, dict):
-        model = openai_response.get("model")
+    # Try to load and use the OpenAIProvider plugin for normalization
+    provider_plugin = None
+    try:
+        from plugins.builtin.openai_provider import OpenAIProvider
+        provider_plugin = OpenAIProvider()
+    except ImportError:
+        pass
+
+    if provider_plugin is not None:
+        # Convert response to dict for the plugin
+        if isinstance(openai_response, dict):
+            raw_dict = openai_response
+        else:
+            if hasattr(openai_response, "model_dump"):
+                raw_dict = openai_response.model_dump()
+            elif hasattr(openai_response, "dict"):
+                raw_dict = openai_response.dict()
+            else:
+                raw_dict = {
+                    "model": getattr(openai_response, "model", "unknown"),
+                    "usage": {}
+                }
+                usage = getattr(openai_response, "usage", None)
+                if usage:
+                    raw_dict["usage"]["prompt_tokens"] = getattr(usage, "prompt_tokens", 0)
+                    raw_dict["usage"]["completion_tokens"] = getattr(usage, "completion_tokens", 0)
+                    details = getattr(usage, "completion_tokens_details", None)
+                    if details:
+                        raw_dict["usage"]["completion_tokens_details"] = {
+                            "reasoning_tokens": getattr(details, "reasoning_tokens", None)
+                        }
+
+        normalized = provider_plugin.normalize_event(raw_dict)
+        model = normalized.model
+        tokens_in = normalized.tokens_in
+        tokens_out = normalized.tokens_out
+        reasoning_tokens = normalized.reasoning_tokens
     else:
-        model = "unknown"
+        # Fallback to hardcoded SDK parsing if plugin is not installed
+        if hasattr(openai_response, "model"):
+            model = openai_response.model
+        elif isinstance(openai_response, dict):
+            model = openai_response.get("model")
+        else:
+            model = "unknown"
 
-    # Extract usage
-    tokens_in = 0
-    tokens_out = 0
-    reasoning_tokens = None
+        tokens_in = 0
+        tokens_out = 0
+        reasoning_tokens = None
 
-    if hasattr(openai_response, "usage") and openai_response.usage:
-        usage = openai_response.usage
-        if hasattr(usage, "prompt_tokens"):
-            tokens_in = usage.prompt_tokens
-        if hasattr(usage, "completion_tokens"):
-            tokens_out = usage.completion_tokens
-        
-        # reasoning tokens
-        details = getattr(usage, "completion_tokens_details", None)
-        if details and hasattr(details, "reasoning_tokens"):
-            reasoning_tokens = details.reasoning_tokens
-    elif isinstance(openai_response, dict) and "usage" in openai_response:
-        usage = openai_response["usage"]
-        tokens_in = usage.get("prompt_tokens", 0)
-        tokens_out = usage.get("completion_tokens", 0)
-        details = usage.get("completion_tokens_details")
-        if isinstance(details, dict):
-            reasoning_tokens = details.get("reasoning_tokens")
+        if hasattr(openai_response, "usage") and openai_response.usage:
+            usage = openai_response.usage
+            if hasattr(usage, "prompt_tokens"):
+                tokens_in = usage.prompt_tokens
+            if hasattr(usage, "completion_tokens"):
+                tokens_out = usage.completion_tokens
+            details = getattr(usage, "completion_tokens_details", None)
+            if details and hasattr(details, "reasoning_tokens"):
+                reasoning_tokens = details.reasoning_tokens
+        elif isinstance(openai_response, dict) and "usage" in openai_response:
+            usage = openai_response["usage"]
+            tokens_in = usage.get("prompt_tokens", 0)
+            tokens_out = usage.get("completion_tokens", 0)
+            details = usage.get("completion_tokens_details")
+            if isinstance(details, dict):
+                reasoning_tokens = details.get("reasoning_tokens")
 
     # Generate a unique event ID
     event_id = f"evt-oa-{uuid.uuid4()}"
@@ -73,3 +108,4 @@ def track_openai_response(
     # Ingest event
     client.ingest_events([event])
     return event
+

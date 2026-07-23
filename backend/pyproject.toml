@@ -1,0 +1,45 @@
+[build-system]
+requires = ["setuptools>=61.0.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agentxray-backend"
+version = "1.0.0"
+description = "AgentXray backend service and built-in plugins"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "fastapi>=0.100.0",
+    "uvicorn>=0.22.0",
+    "pydantic>=2.0",
+    "pydantic-settings>=2.0",
+    "pytest>=7.0",
+    "httpx>=0.24.0"
+]
+
+[project.entry-points."agentxray.providers"]
+openai = "plugins.builtin.openai_provider:OpenAIProvider"
+
+[project.entry-points."agentxray.analysis_rules"]
+repeated_file_reads = "plugins.builtin.rules.repeated_file_reads:RepeatedFileReadsRule"
+repeated_tool_calls = "plugins.builtin.rules.repeated_tool_calls:RepeatedToolCallsRule"
+repeated_grep_or_search = "plugins.builtin.rules.repeated_grep_or_search:RepeatedGrepOrSearchRule"
+unused_large_file = "plugins.builtin.rules.unused_large_file:UnusedLargeFileRule"
+huge_lockfile_read = "plugins.builtin.rules.huge_lockfile_read:HugeLockfileReadRule"
+repeated_readme_or_docs = "plugins.builtin.rules.repeated_readme_or_docs:RepeatedReadmeOrDocsRule"
+large_terminal_output = "plugins.builtin.rules.large_terminal_output:LargeTerminalOutputRule"
+
+[project.entry-points."agentxray.storage_backends"]
+sqlite = "db.sqlite_backend:SqliteBackend"
+postgres = "db.postgres_backend:PostgresBackend"
+
+[project.entry-points."agentxray.exporters"]
+json = "plugins.builtin.json_exporter:JSONExporter"
+csv = "plugins.builtin.csv_exporter:CSVExporter"
+
+[project.entry-points."agentxray.visualizations"]
+tool_frequency = "plugins.builtin.tool_frequency_viz:ToolFrequencyViz"
+
+[tool.setuptools]
+packages = ["db", "models", "plugins", "routers", "services", "migrations"]
+

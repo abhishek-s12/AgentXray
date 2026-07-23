@@ -8,6 +8,7 @@ from db.base import StorageBackend
 from db.sqlite_backend import SessionNotFoundError, DatabaseError
 
 class PostgresBackend(StorageBackend):
+    PLUGIN_API_VERSION = "1.0"
     """
     PostgreSQL storage backend implementation using psycopg (v3) with ConnectionPool.
     Converts SQLite syntax (e.g. ? placeholders, local MAX functions) to Postgres native constructs.
