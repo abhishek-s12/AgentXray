@@ -36,3 +36,12 @@ The Optimization Engine operates under a strict **manual-use / read-and-propose*
 * **Separation of Concerns**: Observability tools must observe and advise. When they cross the boundary into acting automatically on live agent states, they introduce side-effects that are difficult to debug, audit, or test.
 * **Reviewable & Exportable**: Plans are generated on demand, saved immutably, and must be explicitly exported by the user. The final choice of what to include in future prompts rests with the developer.
 * **Why There is No "Auto-Apply" Button**: Any feature that automatically applies a plan directly to live contexts runs the risk of breaking agent codebases or silencing critical compiler warnings. Retaining a strict manual gap between suggestion and action keeps AgentXray safe and predictable.
+
+---
+
+## VS Code Extension (Phase 11) Dependency
+
+Building the VS Code extension introduces a clean presentation separation layer:
+* **Frontend Component Reuse**: Visual panels (such as `SummaryCards`, `WasteScatterChart`, `TimelineView`, `ReplayScrubber`, and `OptimizationPlanView`) are shared with the extension's webview UI. To run without the main dashboard's API querying hooks (which fail in the webview's postMessage sandbox), these components have been refactored to export presentational versions (e.g. `BookmarkButtonPresenter`, `BookmarkListPresenter`, `TimelineView`'s `renderBookmarkButton` callback override).
+* **SDK Workspace Tracking**: The TypeScript SDK has been extended to append a `workspace_id` to event payloads matching `process.cwd()`. The extension's CodeLens provider and commands inspect this metadata in session events to match files with the most recent workspace session.
+

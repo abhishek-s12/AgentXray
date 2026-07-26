@@ -33,7 +33,7 @@ export default function ComparePage() {
   const renderDelta = (val: number, isPct: boolean = false, isCurrency: boolean = false) => {
     if (val === 0) {
       return (
-        <span className="inline-flex items-center text-muted font-bold">
+        <span className="inline-flex items-center text-muted font-medium">
           No difference
         </span>
       );
@@ -46,11 +46,11 @@ export default function ComparePage() {
       : formatTokens(Math.abs(val));
 
     const direction = val > 0 ? "higher" : "lower";
-    const colorClass = val > 0 ? "text-danger bg-danger-bg border-danger/30" : "text-success bg-success-bg border-success/30";
+    const colorClass = val > 0 ? "text-danger bg-danger-bg border-danger-border" : "text-success bg-success-bg border-success-border";
     const Icon = val > 0 ? ArrowUp : ArrowDown;
 
     return (
-      <span className={`inline-flex items-center px-2 py-0.5 rounded border text-[10px] font-bold ${colorClass}`}>
+      <span className={`inline-flex items-center h-5 px-1.5 rounded-sm border text-[10px] font-medium font-tnum ${colorClass}`}>
         <Icon className="w-3.5 h-3.5 mr-0.5 shrink-0" />
         {formattedVal} {direction}
       </span>
@@ -64,7 +64,7 @@ export default function ComparePage() {
         <div className="flex items-center space-x-3 min-w-0">
           <Link
             to="/"
-            className="p-1 rounded hover:bg-card-hover border border-border text-muted hover:text-foreground transition-colors shrink-0"
+            className="p-1 rounded-sm hover:bg-card-hover border border-border text-muted hover:text-foreground transition-colors shrink-0 active-press-scale interactive-hover-transition"
           >
             <ChevronLeft className="w-4 h-4" />
           </Link>
@@ -72,7 +72,7 @@ export default function ComparePage() {
             <span className="text-[10px] text-muted uppercase tracking-wider block">
               Analytics Tools
             </span>
-            <h1 className="text-lg font-bold text-foreground">
+            <h1 className="text-lg font-medium text-foreground">
               COMPARE_SESSIONS
             </h1>
           </div>
@@ -80,19 +80,19 @@ export default function ComparePage() {
       </div>
 
       {/* Session Picker dropdowns */}
-      <div className="bg-card border border-border rounded-lg p-5 space-y-4">
-        <div className="pb-2 border-b border-border/50">
-          <span className="text-[10px] uppercase font-bold text-muted tracking-wider">
+      <div className="bg-card border border-border rounded-sm p-5 space-y-4 shadow-sm">
+        <div className="pb-3 border-b border-border">
+          <span className="text-[10px] uppercase font-medium text-muted tracking-wider">
             Select Sessions to Compare
           </span>
         </div>
         <div className="flex flex-col md:flex-row gap-4 items-end">
           <div className="flex-1 space-y-1">
-            <label className="text-[10px] text-muted block uppercase">Session 1</label>
+            <label className="text-[9px] text-muted block uppercase font-medium">Session 1</label>
             <select
               value={session1Id}
               onChange={(e) => setSession1Id(e.target.value)}
-              className="w-full bg-background border border-border rounded px-3 py-1.5 focus:outline-none focus:border-primary text-foreground"
+              className="w-full bg-background border border-border rounded-sm px-3 h-9 focus:outline-none focus:border-border-high text-foreground font-mono transition-colors"
               disabled={isListLoading}
             >
               <option value="">Select session...</option>
@@ -105,11 +105,11 @@ export default function ComparePage() {
           </div>
 
           <div className="flex-1 space-y-1">
-            <label className="text-[10px] text-muted block uppercase">Session 2</label>
+            <label className="text-[9px] text-muted block uppercase font-medium">Session 2</label>
             <select
               value={session2Id}
               onChange={(e) => setSession2Id(e.target.value)}
-              className="w-full bg-background border border-border rounded px-3 py-1.5 focus:outline-none focus:border-primary text-foreground"
+              className="w-full bg-background border border-border rounded-sm px-3 h-9 focus:outline-none focus:border-border-high text-foreground font-mono transition-colors"
               disabled={isListLoading}
             >
               <option value="">Select session...</option>
@@ -124,37 +124,37 @@ export default function ComparePage() {
           <button
             onClick={handleCompareClick}
             disabled={!session1Id || !session2Id || session1Id === session2Id}
-            className="w-full md:w-auto h-8 px-4 rounded bg-primary hover:bg-primary-hover text-white font-semibold transition-colors disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
+            className="w-full md:w-auto h-9 px-4 rounded-sm bg-primary hover:bg-primary-hover text-white font-medium transition-colors disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer active-press-scale interactive-hover-transition"
           >
             Compare
           </button>
         </div>
         {session1Id && session2Id && session1Id === session2Id && (
-          <p className="text-danger text-[10px]">Please select two different sessions.</p>
+          <p className="text-danger text-[10px] font-medium">Please select two different sessions.</p>
         )}
       </div>
 
       {isCompareLoading && (
         <div className="space-y-6 animate-pulse">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <div className="bg-card border border-border h-48 rounded-lg" />
-            <div className="bg-card border border-border h-48 rounded-lg" />
+            <div className="bg-card border border-border h-48 rounded-sm" />
+            <div className="bg-card border border-border h-48 rounded-sm" />
           </div>
-          <div className="bg-card border border-border h-24 rounded-lg" />
-          <div className="bg-card border border-border h-48 rounded-lg" />
+          <div className="bg-card border border-border h-24 rounded-sm" />
+          <div className="bg-card border border-border h-48 rounded-sm" />
         </div>
       )}
 
       {error && !isCompareLoading && (
-        <div className="bg-danger-bg border border-danger/30 text-danger rounded-lg p-5 flex flex-col items-center justify-center space-y-2">
-          <HelpCircle className="w-8 h-8" />
-          <span className="font-bold uppercase tracking-wider">Comparison Failed</span>
+        <div className="bg-danger-bg border border-danger-border text-danger rounded-sm p-5 flex flex-col items-center justify-center space-y-2 shadow-sm">
+          <HelpCircle className="w-8 h-8 text-danger" />
+          <span className="font-semibold uppercase tracking-wider">Comparison Failed</span>
           <p className="text-foreground/80">{error.message}</p>
         </div>
       )}
 
       {initialIds.length < 2 && !isCompareLoading && !error && (
-        <div className="border border-dashed border-border rounded-lg p-12 bg-card/30 flex flex-col items-center justify-center text-center max-w-md mx-auto space-y-4">
+        <div className="border border-dashed border-border rounded-sm p-12 bg-card/30 flex flex-col items-center justify-center text-center max-w-md mx-auto space-y-4">
           <Activity className="w-10 h-10 text-muted" />
           <div className="space-y-1">
             <h3 className="font-semibold text-foreground text-sm uppercase">Select exactly 2 sessions</h3>
@@ -183,39 +183,39 @@ export default function ComparePage() {
           </div>
 
           {/* Deltas panel */}
-          <div className="bg-card border border-border rounded-lg p-5">
-            <div className="pb-2 border-b border-border/50 mb-4 flex flex-col md:flex-row md:items-center md:justify-between gap-2">
-              <span className="text-[10px] uppercase font-bold text-muted tracking-wider">
+          <div className="bg-card border border-border rounded-sm p-5 shadow-sm">
+            <div className="pb-3 border-b border-border mb-4 flex flex-col md:flex-row md:items-center md:justify-between gap-2">
+              <span className="text-[10px] uppercase font-medium text-muted tracking-wider">
                 Session Comparison Deltas (Primary vs Secondary)
               </span>
               {compareData.sessions[0].provider !== compareData.sessions[1].provider && (
-                <span className="text-[9px] text-warning font-mono italic md:text-right select-none">
+                <span className="text-[9px] text-warning font-mono italic md:text-right select-none uppercase">
                   * Cost difference reflects both usage and per-token pricing differences between providers
                 </span>
               )}
             </div>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-              <div className="flex flex-col justify-between p-3 rounded border border-border/50 bg-background/50">
-                <span className="text-[10px] text-muted uppercase font-semibold">Tokens Difference</span>
-                <div className="mt-2">{renderDelta(compareData.deltas.tokens_diff, false, false)}</div>
+              <div className="flex flex-col justify-between p-4 rounded-sm border border-border bg-card/45">
+                <span className="text-[10px] text-muted uppercase font-medium">Tokens Difference</span>
+                <div className="mt-2.5">{renderDelta(compareData.deltas.tokens_diff, false, false)}</div>
               </div>
 
-              <div className="flex flex-col justify-between p-3 rounded border border-border/50 bg-background/50">
-                <span className="text-[10px] text-muted uppercase font-semibold">Cost Difference</span>
-                <div className="mt-2">{renderDelta(compareData.deltas.cost_diff_usd, false, true)}</div>
+              <div className="flex flex-col justify-between p-4 rounded-sm border border-border bg-card/45">
+                <span className="text-[10px] text-muted uppercase font-medium">Cost Difference</span>
+                <div className="mt-2.5">{renderDelta(compareData.deltas.cost_diff_usd, false, true)}</div>
               </div>
 
-              <div className="flex flex-col justify-between p-3 rounded border border-border/50 bg-background/50">
-                <span className="text-[10px] text-muted uppercase font-semibold">Wasted Context Diff</span>
-                <div className="mt-2">{renderDelta(compareData.deltas.wasted_pct_diff, true, false)}</div>
+              <div className="flex flex-col justify-between p-4 rounded-sm border border-border bg-card/45">
+                <span className="text-[10px] text-muted uppercase font-medium">Wasted Context Diff</span>
+                <div className="mt-2.5">{renderDelta(compareData.deltas.wasted_pct_diff, true, false)}</div>
               </div>
             </div>
           </div>
 
           {/* File Overlap */}
-          <div className="bg-card border border-border rounded-lg p-5">
-            <div className="pb-2 border-b border-border/50 mb-4">
-              <span className="text-[10px] uppercase font-bold text-muted tracking-wider">
+          <div className="bg-card border border-border rounded-sm p-5 shadow-sm">
+            <div className="pb-3 border-b border-border mb-4">
+              <span className="text-[10px] uppercase font-medium text-muted tracking-wider">
                 File Overlap Breakdown
               </span>
             </div>
@@ -223,18 +223,18 @@ export default function ComparePage() {
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
               {/* Shared files */}
               <div className="flex flex-col space-y-2">
-                <div className="flex items-center justify-between pb-1 border-b border-border/30">
-                  <span className="font-semibold text-primary">Shared Files</span>
-                  <span className="px-1.5 py-0.5 rounded text-[9px] bg-primary/20 text-primary font-bold">
+                <div className="flex items-center justify-between pb-1.5 border-b border-border/30">
+                  <span className="font-medium text-primary">Shared Files</span>
+                  <span className="px-1.5 py-0.5 rounded-sm text-[9px] bg-primary-muted border border-primary/10 text-primary font-mono font-medium font-tnum">
                     {compareData.file_overlap.shared_files.length}
                   </span>
                 </div>
-                <div className="max-h-[250px] overflow-y-auto divide-y divide-border/20 space-y-1.5">
+                <div className="max-h-[250px] overflow-y-auto divide-y divide-border/20 space-y-1">
                   {compareData.file_overlap.shared_files.length === 0 ? (
                     <span className="text-muted text-[10px] italic">No shared files.</span>
                   ) : (
                     compareData.file_overlap.shared_files.map((file) => (
-                      <div key={file} className="text-foreground truncate py-1" title={file}>
+                      <div key={file} className="text-foreground/90 font-mono text-[11px] truncate py-1 hover:text-primary transition-colors cursor-default" title={file}>
                         {file}
                       </div>
                     ))
@@ -244,18 +244,18 @@ export default function ComparePage() {
 
               {/* Only in first */}
               <div className="flex flex-col space-y-2">
-                <div className="flex items-center justify-between pb-1 border-b border-border/30">
-                  <span className="font-semibold text-warning">Only in First Session</span>
-                  <span className="px-1.5 py-0.5 rounded text-[9px] bg-warning/20 text-warning font-bold">
+                <div className="flex items-center justify-between pb-1.5 border-b border-border/30">
+                  <span className="font-medium text-warning">Only in First Session</span>
+                  <span className="px-1.5 py-0.5 rounded-sm text-[9px] bg-warning-bg border border-warning-border text-warning font-mono font-medium font-tnum">
                     {compareData.file_overlap.only_in_first.length}
                   </span>
                 </div>
-                <div className="max-h-[250px] overflow-y-auto divide-y divide-border/20 space-y-1.5">
+                <div className="max-h-[250px] overflow-y-auto divide-y divide-border/20 space-y-1">
                   {compareData.file_overlap.only_in_first.length === 0 ? (
                     <span className="text-muted text-[10px] italic">None unique.</span>
                   ) : (
                     compareData.file_overlap.only_in_first.map((file) => (
-                      <div key={file} className="text-foreground truncate py-1" title={file}>
+                      <div key={file} className="text-foreground/90 font-mono text-[11px] truncate py-1 hover:text-warning transition-colors cursor-default" title={file}>
                         {file}
                       </div>
                     ))
@@ -265,18 +265,18 @@ export default function ComparePage() {
 
               {/* Only in second */}
               <div className="flex flex-col space-y-2">
-                <div className="flex items-center justify-between pb-1 border-b border-border/30">
-                  <span className="font-semibold text-success">Only in Second Session</span>
-                  <span className="px-1.5 py-0.5 rounded text-[9px] bg-success/20 text-success font-bold">
+                <div className="flex items-center justify-between pb-1.5 border-b border-border/30">
+                  <span className="font-medium text-success">Only in Second Session</span>
+                  <span className="px-1.5 py-0.5 rounded-sm text-[9px] bg-success-bg border border-success-border text-success font-mono font-medium font-tnum">
                     {compareData.file_overlap.only_in_second.length}
                   </span>
                 </div>
-                <div className="max-h-[250px] overflow-y-auto divide-y divide-border/20 space-y-1.5">
+                <div className="max-h-[250px] overflow-y-auto divide-y divide-border/20 space-y-1">
                   {compareData.file_overlap.only_in_second.length === 0 ? (
                     <span className="text-muted text-[10px] italic">None unique.</span>
                   ) : (
                     compareData.file_overlap.only_in_second.map((file) => (
-                      <div key={file} className="text-foreground truncate py-1" title={file}>
+                      <div key={file} className="text-foreground/90 font-mono text-[11px] truncate py-1 hover:text-success transition-colors cursor-default" title={file}>
                         {file}
                       </div>
                     ))

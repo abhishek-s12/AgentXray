@@ -21,23 +21,24 @@ export default function WasteScatterChart({ files }: WasteScatterChartProps) {
   const WASTED_THRESHOLD = 0.2;
 
   // Custom Tooltip component for hovering scatter points
+  // Custom Tooltip component for hovering scatter points
   const CustomTooltip = ({ active, payload }: any) => {
     if (active && payload && payload.length) {
       const data = payload[0].payload as FileRelevanceOut;
       return (
-        <div className="bg-card border border-border p-3 rounded-lg shadow-lg text-[10px] font-mono max-w-xs space-y-1 select-none">
+        <div className="bg-elevated border border-border-high p-4 rounded-sm shadow-xl text-[10px] font-mono max-w-xs space-y-1.5 select-none animate-in fade-in duration-100">
           <p className="text-primary font-semibold truncate" title={data.file_path}>
             {data.file_path.split("/").pop()}
           </p>
           <p className="text-muted text-[9px] truncate">{data.file_path}</p>
-          <div className="h-px bg-border my-1" />
-          <p className="text-foreground/90">
-            Cost: <span className="text-foreground font-semibold">{formatTokens(data.tokens_cost)}</span> tokens
+          <div className="h-px bg-border my-1.5" />
+          <p className="text-foreground/90 font-tnum">
+            Cost: <span className="text-foreground font-medium">{formatTokens(data.tokens_cost)}</span> tokens
           </p>
-          <p className="text-foreground/90">
-            Relevance: <span className="text-foreground font-semibold">{data.relevance_score.toFixed(3)}</span>
+          <p className="text-foreground/90 font-tnum">
+            Relevance: <span className="text-foreground font-medium">{data.relevance_score.toFixed(3)}</span>
           </p>
-          <p className={`font-bold mt-1 uppercase text-[9px] ${data.is_wasted ? "text-danger" : "text-success"}`}>
+          <p className={`font-medium mt-2 uppercase text-[9px] inline-flex items-center px-1.5 py-0.5 rounded-sm border ${data.is_wasted ? "bg-danger-bg text-danger border-danger-border" : "bg-success-bg text-success border-success-border"}`}>
             {data.is_wasted ? "⚠️ Wasted Context" : "✓ Relevant"}
           </p>
         </div>
@@ -47,12 +48,12 @@ export default function WasteScatterChart({ files }: WasteScatterChartProps) {
   };
 
   return (
-    <div className="w-full h-80 bg-card border border-border rounded-lg p-4 flex flex-col justify-between">
-      <div className="flex items-center justify-between pb-2 border-b border-border/50">
-        <span className="text-xs font-mono uppercase tracking-wider text-muted font-medium">
+    <div className="w-full h-80 bg-card border border-border rounded-sm p-5 flex flex-col justify-between shadow-sm">
+      <div className="flex items-center justify-between pb-3 border-b border-border">
+        <span className="text-[10px] font-mono uppercase tracking-wider text-muted font-medium">
           Context Waste Map (Cost vs Relevance)
         </span>
-        <span className="text-[10px] font-mono text-muted">
+        <span className="text-[9px] font-mono text-muted uppercase">
           Bottom-Right Quadrant = High Cost + Low Relevance
         </span>
       </div>
@@ -65,23 +66,23 @@ export default function WasteScatterChart({ files }: WasteScatterChartProps) {
         ) : (
           <ResponsiveContainer width="100%" height="100%">
             <ScatterChart margin={{ top: 10, right: 20, bottom: 20, left: 10 }}>
-              <CartesianGrid strokeDasharray="3 3" stroke="#21262d" />
+              <CartesianGrid strokeDasharray="3 3" stroke="var(--color-border)" />
               
               <XAxis
                 type="number"
                 dataKey="tokens_cost"
                 name="Token Cost"
-                stroke="#8b949e"
-                fontSize={10}
-                fontFamily="JetBrains Mono, monospace"
+                stroke="var(--color-muted-darker)"
+                fontSize={9}
+                fontFamily="var(--font-mono)"
                 tickFormatter={(value) => `${value >= 1000 ? `${(value / 1000).toFixed(0)}k` : value}`}
                 label={{
                   value: "Tokens Cost (File Size)",
                   position: "insideBottom",
                   offset: -10,
-                  fill: "#8b949e",
-                  fontSize: 10,
-                  fontFamily: "JetBrains Mono, monospace",
+                  fill: "var(--color-muted)",
+                  fontSize: 9,
+                  fontFamily: "var(--font-mono)",
                 }}
               />
               
@@ -90,44 +91,44 @@ export default function WasteScatterChart({ files }: WasteScatterChartProps) {
                 dataKey="relevance_score"
                 name="Relevance"
                 domain={[0, 1]}
-                stroke="#8b949e"
-                fontSize={10}
-                fontFamily="JetBrains Mono, monospace"
+                stroke="var(--color-muted-darker)"
+                fontSize={9}
+                fontFamily="var(--font-mono)"
                 label={{
                   value: "Relevance Score (0 - 1)",
                   angle: -90,
                   position: "insideLeft",
                   offset: 0,
-                  fill: "#8b949e",
-                  fontSize: 10,
-                  fontFamily: "JetBrains Mono, monospace",
+                  fill: "var(--color-muted)",
+                  fontSize: 9,
+                  fontFamily: "var(--font-mono)",
                 }}
               />
               
               {/* Horizontal line showing the relevance threshold boundary */}
               <ReferenceLine
                 y={WASTED_THRESHOLD}
-                stroke="#f85149"
+                stroke="var(--color-danger)"
                 strokeDasharray="4 4"
-                strokeWidth={1.5}
+                strokeWidth={1}
                 label={{
                   value: "Wasted Threshold (0.20)",
-                  fill: "#f85149",
-                  fontSize: 9,
+                  fill: "var(--color-danger)",
+                  fontSize: 8,
                   position: "insideTopRight",
-                  fontFamily: "JetBrains Mono, monospace",
+                  fontFamily: "var(--font-mono)",
                 }}
               />
 
-              <Tooltip content={<CustomTooltip />} cursor={{ strokeDasharray: "3 3", stroke: "#8b949e" }} />
+              <Tooltip content={<CustomTooltip />} cursor={{ strokeDasharray: "3 3", stroke: "var(--color-muted-darker)" }} />
               
               <Scatter name="Files" data={files} isAnimationActive={true}>
                 {files.map((entry, index) => (
                   <Cell
                     key={`cell-${index}`}
-                    fill={entry.is_wasted ? "#f85149" : "#3fb950"}
-                    className="cursor-pointer hover:scale-125 transition-transform origin-center"
-                    r={6}
+                    fill={entry.is_wasted ? "var(--color-danger)" : "var(--color-success)"}
+                    className="cursor-pointer hover:scale-125 transition-all duration-150 origin-center"
+                    r={5}
                   />
                 ))}
               </Scatter>

@@ -1,25 +1,46 @@
 @import "tailwindcss";
 
 @theme {
-  --color-background: #0d0e11;
-  --color-foreground: #e1e4ea;
-  --color-card: #161b22;
-  --color-card-hover: #21262d;
-  --color-border: #30363d;
-  --color-divider: #21262d;
-  --color-primary: #58a6ff;
-  --color-primary-hover: #1f6feb;
-  --color-muted: #8b949e;
-  --color-muted-darker: #484f58;
-  --color-success: #3fb950;
-  --color-warning: #d29922;
-  --color-danger: #f85149;
-  --color-danger-bg: rgba(248, 81, 73, 0.15);
-  --color-success-bg: rgba(63, 185, 80, 0.15);
-  --color-warning-bg: rgba(210, 153, 34, 0.15);
+  /* Layered dark surfaces */
+  --color-background: #09090b;      /* Zinc 950 backdrop */
+  --color-foreground: #fafafa;      /* Zinc 50 primary text */
+  --color-card: #141416;            /* Surface Level 1 */
+  --color-card-hover: #1b1b1f;      /* Surface Level 2 (hover/active state) */
+  --color-elevated: #222227;        /* Surface Level 3 (modals/popups) */
+  
+  /* Borders & dividers */
+  --color-border: #1e1e22;          /* Subtle low-contrast separation border */
+  --color-border-high: #2d2d34;     /* Elevated active border */
+  --color-divider: #1e1e22;
 
+  /* Restrained Accent Indigo Palette */
+  --color-primary: #6366f1;         /* Confident Indigo-500 primary */
+  --color-primary-hover: #4f46e5;   /* Indigo-600 */
+  --color-primary-muted: rgba(99, 102, 241, 0.12);
+
+  /* Muted secondary texts */
+  --color-muted: #8e909a;           /* zinc-400 equivalent for descriptions */
+  --color-muted-darker: #4f515a;    /* zinc-600 for border outlines and details */
+
+  /* Desaturated Muted Severity Colors (low alert fatigue) */
+  --color-success: #10b981;
+  --color-success-bg: rgba(16, 185, 129, 0.06);
+  --color-success-border: rgba(16, 185, 129, 0.15);
+
+  --color-warning: #f59e0b;
+  --color-warning-bg: rgba(245, 158, 11, 0.06);
+  --color-warning-border: rgba(245, 158, 11, 0.15);
+
+  --color-danger: #ef4444;
+  --color-danger-bg: rgba(239, 68, 68, 0.06);
+  --color-danger-border: rgba(239, 68, 68, 0.15);
+
+  /* Standard Typography Fonts */
   --font-sans: "Inter", "system-ui", "sans-serif";
-  --font-mono: "JetBrains Mono", "Fira Code", "monospace";
+  --font-mono: "JetBrains Mono", "Fira Code", "ui-monospace", "monospace";
+
+  /* Premium Motion Durations & Easings */
+  --animate-pulse-slow: pulse 2.5s cubic-bezier(0.4, 0, 0.6, 1) infinite;
 }
 
 @utility bg-success-bg {
@@ -34,32 +55,49 @@
   background-color: var(--color-warning-bg);
 }
 
+@utility font-tnum {
+  font-variant-numeric: tabular-nums;
+}
+
 @layer base {
   body {
     background-color: var(--color-background);
     color: var(--color-foreground);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11", "ss01";
   }
 }
 
-/* Custom scrollbars for dense DevTools feel */
+/* Custom scrollbars for dense Observability/DevTools feel */
 ::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
+  width: 6px;
+  height: 6px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #0d0e11;
+  background: var(--color-background);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #30363d;
-  border-radius: 4px;
+  background: var(--color-border-high);
+  border-radius: 3px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #484f58;
+  background: var(--color-muted-darker);
 }
 
+/* Micro interaction presets */
+.interactive-hover-transition {
+  transition: background-color 150ms cubic-bezier(0.16, 1, 0.3, 1), 
+              border-color 150ms cubic-bezier(0.16, 1, 0.3, 1), 
+              transform 150ms cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 150ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.active-press-scale {
+  &:active {
+    transform: scale(0.98);
+  }
+}

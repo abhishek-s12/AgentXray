@@ -7,6 +7,7 @@ interface FileRelevanceTableProps {
   sortBy: string;
   order: string;
   onSort: (column: "tokens_cost" | "relevance_score") => void;
+  onRowClick?: (filePath: string) => void;
 }
 
 export default function FileRelevanceTable({
@@ -14,6 +15,7 @@ export default function FileRelevanceTable({
   sortBy,
   order,
   onSort,
+  onRowClick,
 }: FileRelevanceTableProps) {
   // Color coding for the relevance score badge
   const getRelevanceBadgeClass = (score: number) => {
@@ -89,7 +91,8 @@ export default function FileRelevanceTable({
               files.map((file, idx) => (
                 <tr
                   key={idx}
-                  className={`hover:bg-card-hover/30 transition-colors h-10 ${
+                  onClick={() => onRowClick && onRowClick(file.file_path)}
+                  className={`hover:bg-card-hover/30 transition-colors h-10 ${onRowClick ? "cursor-pointer" : ""} ${
                     file.is_wasted ? "border-l-2 border-l-danger bg-danger-bg/5" : ""
                   }`}
                 >

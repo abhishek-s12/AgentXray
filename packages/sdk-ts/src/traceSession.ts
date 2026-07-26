@@ -80,6 +80,10 @@ export class AgentXraySessionImpl implements AgentXraySession {
 
   addEvent(event: EventOut): void {
     event.session_id = this.sessionId;
+    if (!event.metadata) {
+      event.metadata = {};
+    }
+    event.metadata.workspace_id = process.cwd().replace(/\\/g, "/");
     this.events.push(event);
   }
 

@@ -18,13 +18,13 @@ export default function ProviderBadge({ provider, model }: ProviderBadgeProps) {
 
   return (
     <span
-      className={`inline-flex items-center px-2 py-0.5 rounded border text-[10px] font-mono font-semibold ${info.badgeBg} ${info.badgeText} ${info.badgeBorder} select-none`}
+      className={`inline-flex items-center h-5 px-1.5 rounded-sm border text-[10px] font-mono font-medium ${info.badgeBg} ${info.badgeText} ${info.badgeBorder} select-none`}
     >
       <span className="capitalize">{info.name}</span>
       {model && (
         <>
-          <span className="mx-1 text-muted select-none">·</span>
-          <span className="text-[9px] opacity-80">{model}</span>
+          <span className="mx-1 text-muted opacity-50 select-none">·</span>
+          <span className="text-[9px] opacity-75">{model}</span>
         </>
       )}
     </span>

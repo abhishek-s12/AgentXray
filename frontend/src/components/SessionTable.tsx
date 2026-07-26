@@ -18,12 +18,12 @@ export default function SessionTable({
 }: SessionTableProps) {
   const getBadgeColors = (pct: number) => {
     if (pct >= 40) {
-      return "bg-danger-bg text-danger border-danger/30";
+      return "bg-danger-bg text-danger border-danger-border";
     }
     if (pct >= 15) {
-      return "bg-warning-bg text-warning border-warning/30";
+      return "bg-warning-bg text-warning border-warning-border";
     }
-    return "bg-success-bg text-success border-success/30";
+    return "bg-success-bg text-success border-success-border";
   };
 
   // Sort live sessions first, then by started_at DESC
@@ -34,19 +34,19 @@ export default function SessionTable({
   });
 
   return (
-    <div className="w-full overflow-x-auto border border-border rounded-lg bg-card">
+    <div className="w-full overflow-x-auto border border-border rounded-sm bg-card shadow-sm">
       <table className="w-full text-left border-collapse font-mono text-xs">
         <thead>
-          <tr className="border-b border-border bg-card-hover/50 text-muted h-9 select-none">
-            <th className="px-4 py-2 text-center w-12 font-medium">Select</th>
-            <th className="px-4 py-2 font-medium">Session ID</th>
-            <th className="px-4 py-2 font-medium">Provider</th>
-            <th className="px-4 py-2 font-medium">Started At</th>
-            <th className="px-4 py-2 font-medium">Duration</th>
-            <th className="px-4 py-2 text-right font-medium">Total Tokens</th>
-            <th className="px-4 py-2 text-right font-medium">Files</th>
-            <th className="px-4 py-2 text-center font-medium">Wasted Context</th>
-            <th className="px-4 py-2 text-right font-medium">Est. Cost</th>
+          <tr className="border-b border-border bg-card/50 text-muted/80 h-10 select-none text-[10px] uppercase tracking-wider">
+            <th className="px-4 py-2.5 text-center w-12 font-medium">Select</th>
+            <th className="px-4 py-2.5 font-medium">Session ID</th>
+            <th className="px-4 py-2.5 font-medium">Provider</th>
+            <th className="px-4 py-2.5 font-medium">Started At</th>
+            <th className="px-4 py-2.5 font-medium">Duration</th>
+            <th className="px-4 py-2.5 text-right font-medium">Total Tokens</th>
+            <th className="px-4 py-2.5 text-right font-medium">Files</th>
+            <th className="px-4 py-2.5 text-center font-medium">Wasted Context</th>
+            <th className="px-4 py-2.5 text-right font-medium">Est. Cost</th>
           </tr>
         </thead>
         <tbody className="divide-y divide-border">
@@ -66,7 +66,7 @@ export default function SessionTable({
               <tr
                 key={session.session_id}
                 onClick={() => onSelectSession(session.session_id)}
-                className="hover:bg-card-hover transition-colors cursor-pointer h-10 group"
+                className="hover:bg-card-hover/60 transition-colors cursor-pointer h-12 group interactive-hover-transition active-press-scale"
               >
                 <td className="px-4 py-2 text-center" onClick={(e) => e.stopPropagation()}>
                   <input
@@ -74,41 +74,41 @@ export default function SessionTable({
                     checked={isChecked}
                     onChange={() => onToggleSelectSession(session.session_id)}
                     disabled={isDisabled}
-                    className="cursor-pointer h-3.5 w-3.5 border-border rounded bg-background focus:ring-primary text-primary"
+                    className="cursor-pointer h-3.5 w-3.5 border-border rounded-sm bg-background focus:ring-primary text-primary accent-primary"
                     title={isDisabled ? "Select exactly 2 sessions to compare" : "Select session for comparison"}
                   />
                 </td>
-                <td className="px-4 py-2 font-semibold text-primary group-hover:underline max-w-[200px] truncate">
+                <td className="px-4 py-2 font-medium text-foreground group-hover:text-primary transition-colors max-w-[200px] truncate">
                   {session.session_id}
                 </td>
                 <td className="px-4 py-2">
                   <ProviderBadge provider={session.provider} />
                 </td>
-                <td className="px-4 py-2 text-foreground/80">
+                <td className="px-4 py-2 text-muted font-tnum">
                   {formatRelativeTime(session.started_at)}
                 </td>
-                <td className="px-4 py-2 text-muted">
+                <td className="px-4 py-2 text-muted font-tnum">
                   {durationContent}
                 </td>
-                <td className="px-4 py-2 text-right text-foreground/90">
+                <td className="px-4 py-2 text-right text-foreground/90 font-tnum">
                   {formatTokens(totalTokens)}
                 </td>
-                <td className="px-4 py-2 text-right text-foreground/90">
+                <td className="px-4 py-2 text-right text-foreground/90 font-tnum">
                   {session.file_count}
                 </td>
                 <td className="px-4 py-2 text-center">
                   {session.is_live && totalTokens === 0 ? (
-                    <div className="inline-flex items-center space-x-1 justify-center">
+                    <div className="inline-flex items-center space-x-1.5 justify-center">
                       <LiveIndicator status="open" size="sm" />
-                      <span className="text-[10px] text-muted font-semibold leading-none">(Just started)</span>
+                      <span className="text-[10px] text-muted font-medium leading-none font-mono">(Just started)</span>
                     </div>
                   ) : (
-                    <span className={`inline-flex items-center px-2 py-0.5 rounded border text-[10px] font-bold ${getBadgeColors(session.wasted_context_pct)}`}>
+                    <span className={`inline-flex items-center px-1.5 py-0.5 rounded-sm border text-[10px] font-medium font-tnum ${getBadgeColors(session.wasted_context_pct)}`}>
                       {session.wasted_context_pct.toFixed(1)}%
                     </span>
                   )}
                 </td>
-                <td className="px-4 py-2 text-right text-success font-semibold">
+                <td className="px-4 py-2 text-right text-foreground/90 font-mono font-medium font-tnum">
                   {formatCurrency(session.estimated_cost_usd)}
                 </td>
               </tr>

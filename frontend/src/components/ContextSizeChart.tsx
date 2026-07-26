@@ -24,8 +24,8 @@ export default function ContextSizeChart({ contextData, sessionStartedAt }: Cont
   // Empty state handling
   if (points.length === 0) {
     return (
-      <div className="bg-card border border-border rounded-lg p-8 text-center font-mono text-xs text-muted flex flex-col items-center justify-center min-h-[300px]">
-        <span className="text-sm font-bold uppercase tracking-wider text-foreground mb-2">
+      <div className="bg-card border border-border rounded-sm p-8 text-center font-mono text-xs text-muted flex flex-col items-center justify-center min-h-[300px] shadow-sm">
+        <span className="text-[10px] uppercase font-medium text-muted tracking-wider mb-2">
           No Context Data Available
         </span>
         <p className="max-w-md text-muted/80">
@@ -49,20 +49,20 @@ export default function ContextSizeChart({ contextData, sessionStartedAt }: Cont
   };
 
   return (
-    <div className="bg-card border border-border rounded-lg p-5 space-y-4 font-mono text-xs select-none">
-      <div className="pb-2 border-b border-border/50 flex justify-between items-center">
+    <div className="bg-card border border-border rounded-sm p-5 flex flex-col justify-between font-mono text-xs select-none shadow-sm space-y-4">
+      <div className="pb-3 border-b border-border flex justify-between items-center">
         <div>
-          <span className="text-xs uppercase font-bold text-muted tracking-wider">
+          <span className="text-[10px] uppercase font-medium text-muted tracking-wider">
             Context Size Over Time
           </span>
         </div>
-        <div className="text-[10px] text-muted flex space-x-4">
+        <div className="text-[9px] font-mono text-muted uppercase flex space-x-4">
           <div>
-            PEAK: <span className="font-bold text-foreground">{formatTokens(peakTokens)} tokens</span>
+            PEAK: <span className="font-semibold text-foreground">{formatTokens(peakTokens)} tokens</span>
           </div>
           {peakAt && (
             <div>
-              AT: <span className="font-bold text-foreground">{formatSessionRelativeTime(peakAt - sessionStartedAt)}</span>
+              AT: <span className="font-semibold text-foreground">{formatSessionRelativeTime(peakAt - sessionStartedAt)}</span>
             </div>
           )}
         </div>
@@ -76,20 +76,22 @@ export default function ContextSizeChart({ contextData, sessionStartedAt }: Cont
           >
             <defs>
               <linearGradient id="colorTokens" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="5%" stopColor="var(--accent)" stopOpacity={0.3} />
-                <stop offset="95%" stopColor="var(--accent)" stopOpacity={0.0} />
+                <stop offset="5%" stopColor="var(--color-primary)" stopOpacity={0.2} />
+                <stop offset="95%" stopColor="var(--color-primary)" stopOpacity={0.0} />
               </linearGradient>
             </defs>
-            <CartesianGrid strokeDasharray="3 3" stroke="var(--border)" opacity={0.5} />
+            <CartesianGrid strokeDasharray="3 3" stroke="var(--color-border)" />
             <XAxis
               dataKey="relativeTime"
-              stroke="var(--text)"
-              fontSize={10}
+              stroke="var(--color-muted-darker)"
+              fontSize={9}
+              fontFamily="var(--font-mono)"
               tickLine={false}
             />
             <YAxis
-              stroke="var(--text)"
-              fontSize={10}
+              stroke="var(--color-muted-darker)"
+              fontSize={9}
+              fontFamily="var(--font-mono)"
               tickLine={false}
               tickFormatter={(v) => formatTokens(v)}
             />
@@ -98,12 +100,12 @@ export default function ContextSizeChart({ contextData, sessionStartedAt }: Cont
                 if (active && payload && payload.length) {
                   const p = payload[0].payload;
                   return (
-                    <div className="bg-card border border-border rounded p-2.5 shadow-md space-y-1 text-[11px] text-left">
+                    <div className="bg-elevated border border-border-high p-4 rounded-sm shadow-xl text-[10px] font-mono max-w-xs space-y-1.5 select-none animate-in fade-in duration-100">
                       <div>
-                        Time: <span className="font-bold text-foreground">{p.relativeTime}</span>
+                        Time: <span className="font-medium text-foreground">{p.relativeTime}</span>
                       </div>
                       <div>
-                        Tokens: <span className="font-bold text-accent">{formatTokens(p.total_tokens_in_context)}</span>
+                        Tokens: <span className="font-medium text-primary">{formatTokens(p.total_tokens_in_context)}</span>
                       </div>
                     </div>
                   );
@@ -114,8 +116,8 @@ export default function ContextSizeChart({ contextData, sessionStartedAt }: Cont
             <Area
               type="monotone"
               dataKey="total_tokens_in_context"
-              stroke="var(--accent)"
-              strokeWidth={2}
+              stroke="var(--color-primary)"
+              strokeWidth={1.5}
               fillOpacity={1}
               fill="url(#colorTokens)"
             />
@@ -123,17 +125,17 @@ export default function ContextSizeChart({ contextData, sessionStartedAt }: Cont
               <ReferenceDot
                 x={peakPoint.relativeTime}
                 y={peakPoint.total_tokens_in_context}
-                r={5}
-                fill="var(--accent)"
-                stroke="var(--bg)"
-                strokeWidth={2}
+                r={4}
+                fill="var(--color-primary)"
+                stroke="var(--color-background)"
+                strokeWidth={1.5}
                 label={{
                   value: `Peak: ${formatTokens(peakTokens)}`,
                   position: "top",
-                  fill: "var(--text-h)",
-                  fontSize: 10,
-                  fontFamily: "ui-monospace, Consolas, monospace",
-                  fontWeight: "bold",
+                  fill: "var(--color-foreground)",
+                  fontSize: 9,
+                  fontFamily: "var(--font-mono)",
+                  fontWeight: "medium",
                 }}
               />
             )}

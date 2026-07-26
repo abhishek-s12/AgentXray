@@ -2,18 +2,22 @@ import { Trash2, Bookmark as BookmarkIcon } from "lucide-react";
 import { useDeleteBookmark } from "../api/hooks";
 import type { Bookmark } from "../api/types";
 
-interface BookmarkListProps {
-  sessionId: string;
+interface BookmarkListPresenterProps {
   bookmarks: Bookmark[];
   onJumpToEvent: (eventId: string) => void;
+  onDelete: (id: string) => Promise<void>;
+  isDeleting: boolean;
 }
 
-export default function BookmarkList({ sessionId, bookmarks, onJumpToEvent }: BookmarkListProps) {
-  const deleteMutation = useDeleteBookmark(sessionId);
-
+export function BookmarkListPresenter({
+  bookmarks,
+  onJumpToEvent,
+  onDelete,
+  isDeleting,
+}: BookmarkListPresenterProps) {
   const handleDelete = (e: React.MouseEvent, id: string) => {
     e.stopPropagation(); // Avoid jumping to event on delete click
-    deleteMutation.mutate({ bookmarkId: id });
+    onDelete(id);
   };
 
   return (
@@ -48,7 +52,7 @@ export default function BookmarkList({ sessionId, bookmarks, onJumpToEvent }: Bo
               >
                 <div className="flex-1 min-w-0 pr-2">
                   <p className="text-[10px] text-foreground font-semibold break-all leading-tight">
-                    {b.note}
+                     {b.note}
                   </p>
                   <span className="text-[8px] text-muted block mt-1">
                     Event: {b.event_id.substring(0, 8)}... • {timeText}
@@ -56,7 +60,7 @@ export default function BookmarkList({ sessionId, bookmarks, onJumpToEvent }: Bo
                 </div>
                 <button
                   onClick={(e) => handleDelete(e, b.id)}
-                  disabled={deleteMutation.isPending}
+                  disabled={isDeleting}
                   className="p-1 rounded text-muted hover:text-danger hover:bg-danger-bg cursor-pointer transition-colors shrink-0"
                   title="Delete Bookmark"
                 >
@@ -68,5 +72,36 @@ export default function BookmarkList({ sessionId, bookmarks, onJumpToEvent }: Bo
         )}
       </div>
     </div>
+  );
+}
+
+interface BookmarkListProps {
+  sessionId: string;
+  bookmarks: Bookmark[];
+  onJumpToEvent: (eventId: string) => void;
+}
+
+export default function BookmarkList({ sessionId, bookmarks, onJumpToEvent }: BookmarkListProps) {
+  const deleteMutation = useDeleteBookmark(sessionId);
+
+  const handleDelete = (id: string): Promise<void> => {
+    return new Promise((resolve, reject) => {
+      deleteMutation.mutate(
+        { bookmarkId: id },
+        {
+          onSuccess: () => resolve(),
+          onError: (err) => reject(err),
+        }
+      );
+    });
+  };
+
+  return (
+    <BookmarkListPresenter
+      bookmarks={bookmarks}
+      onJumpToEvent={onJumpToEvent}
+      onDelete={handleDelete}
+      isDeleting={deleteMutation.isPending}
+    />
   );
 }

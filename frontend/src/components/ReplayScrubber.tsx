@@ -53,22 +53,22 @@ export default function ReplayScrubber({
     <div
       tabIndex={0}
       onKeyDown={handleKeyDown}
-      className="bg-card border border-border rounded-lg p-4 flex flex-col space-y-3 font-mono text-xs select-none focus:outline-none focus:border-primary transition-colors"
+      className="bg-card border border-border rounded-sm p-5 flex flex-col space-y-4 font-mono text-xs select-none shadow-sm focus:outline-none focus:border-border-high interactive-hover-transition"
     >
-      <div className="flex items-center justify-between text-[10px] text-muted uppercase font-semibold tracking-wider">
+      <div className="flex items-center justify-between text-[10px] text-muted uppercase font-medium tracking-wider">
         <span>Replay Scrubber</span>
         {currentEvent && (
-          <span className="text-foreground">
+          <span className="text-foreground font-tnum">
             {formatDuration(currentTime - minTime)} / {formatDuration(totalDuration)}
           </span>
         )}
       </div>
 
-      <div className="flex items-center space-x-3">
+      <div className="flex items-center space-x-4">
         {/* Step Back Button */}
         <button
           onClick={onStepBack}
-          className="p-1.5 rounded border border-border bg-card-hover/20 hover:bg-card-hover text-foreground cursor-pointer transition-colors"
+          className="h-8 w-8 flex items-center justify-center rounded-sm border border-border bg-card/40 hover:bg-card-hover text-foreground cursor-pointer transition-colors active-press-scale interactive-hover-transition"
           title="Step Backward (Left Arrow)"
         >
           <ChevronLeft className="w-4 h-4" />
@@ -83,7 +83,7 @@ export default function ReplayScrubber({
             max={maxTime || minTime + 1}
             value={currentTime}
             onChange={handleSliderChange}
-            className="w-full h-1.5 bg-border rounded-lg appearance-none cursor-pointer accent-primary focus:outline-none"
+            className="w-full h-1 bg-border rounded-lg appearance-none cursor-pointer accent-primary focus:outline-none"
           />
 
           {/* Bookmark markers overlay */}
@@ -99,11 +99,11 @@ export default function ReplayScrubber({
                   <button
                     key={bookmark.id}
                     onClick={() => onJumpToBookmark(bookmark.event_id, targetEvent.timestamp)}
-                    className="absolute pointer-events-auto w-3 h-3 -translate-x-1/2 top-1/2 -translate-y-1/2 hover:scale-125 transition-transform cursor-pointer flex items-center justify-center"
+                    className="absolute pointer-events-auto w-4 h-4 -translate-x-1/2 top-1/2 -translate-y-1/2 hover:scale-125 transition-all duration-150 cursor-pointer flex items-center justify-center"
                     style={{ left: `${pct}%` }}
                     title={`Jump to Bookmark: ${bookmark.note}`}
                   >
-                    <span className="w-2 h-2 rounded-full bg-warning border border-background shadow shadow-black/40 block" />
+                    <span className="w-1.5 h-1.5 rounded-full bg-warning border border-background shadow-sm block" />
                   </button>
                 );
               })}
@@ -113,7 +113,7 @@ export default function ReplayScrubber({
         {/* Step Forward Button */}
         <button
           onClick={onStepForward}
-          className="p-1.5 rounded border border-border bg-card-hover/20 hover:bg-card-hover text-foreground cursor-pointer transition-colors"
+          className="h-8 w-8 flex items-center justify-center rounded-sm border border-border bg-card/40 hover:bg-card-hover text-foreground cursor-pointer transition-colors active-press-scale interactive-hover-transition"
           title="Step Forward (Right Arrow)"
         >
           <ChevronRight className="w-4 h-4" />
