@@ -4,7 +4,7 @@ import urllib.request
 import uuid
 
 # Configuration matching defaults
-API_URL = "http://localhost:8000"
+API_URL = "http://127.0.0.1:8000"
 TOKEN = "local-dev-token"
 
 def post_payload(url_path, data):

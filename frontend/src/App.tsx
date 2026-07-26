@@ -35,25 +35,50 @@ export function AppHeader() {
   const { data: systemInfo } = useSystemInfo();
 
   return (
-    <header className="h-12 bg-card border-b border-border flex items-center px-6 shrink-0 select-none justify-between shadow-sm">
-      <div className="flex items-center">
-        <div className="flex items-center space-x-2">
-          <span className="w-2.5 h-2.5 rounded-full bg-primary animate-pulse" />
-          <span className="font-mono text-sm font-semibold tracking-wider text-primary">AGENT_XRAY</span>
-        </div>
-        <div className="ml-4 border-l border-border pl-4 flex items-center space-x-2 text-[10px] text-muted font-mono uppercase tracking-wider">
-          <span>Local Observability Dashboard</span>
-          <span className="px-1.5 py-0.5 bg-card border border-border rounded-sm text-[9px] text-muted/80">v1.0.0</span>
+    <header className="h-14 bg-glass backdrop-blur-md border-b border-border/60 flex items-center px-6 shrink-0 select-none justify-between shadow-glow sticky top-0 z-50">
+      <div className="flex items-center space-x-4">
+        {/* Logo with Outfit font and subtle gradient */}
+        <Link to="/" className="flex items-center space-x-2.5 group">
+          <div className="w-6.5 h-6.5 rounded bg-primary/10 border border-primary/20 flex items-center justify-center transition-all duration-300 group-hover:border-primary/40 group-hover:shadow-[0_0_10px_rgba(99,102,241,0.2)]">
+            <span className="w-2 h-2 rounded-full bg-primary animate-pulse" />
+          </div>
+          <span className="font-display font-bold text-sm tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-foreground via-foreground to-primary/80">
+            AgentXray
+          </span>
+        </Link>
+
+        {/* Premium tag */}
+        <span className="text-[8px] tracking-widest font-semibold font-mono uppercase bg-gradient-to-r from-amber-500/10 to-yellow-500/10 text-amber-400 border border-amber-500/20 px-2 py-0.5 rounded-full select-none">
+          PREMIUM
+        </span>
+
+        <div className="h-4 w-px bg-border" />
+
+        {/* System metadata */}
+        <div className="flex items-center space-x-2 text-[9px] text-muted font-mono uppercase tracking-wider">
+          <span>Dashboard</span>
+          <span className="px-1.5 py-0.5 bg-card/60 border border-border/80 rounded-sm text-[8px] text-muted/75">v1.0.0</span>
           {systemInfo && (
-            <span className="px-1.5 py-0.5 bg-primary-muted rounded-sm text-[9px] text-primary border border-primary/10 flex items-center gap-1 font-medium font-tnum">
+            <span className="px-1.5 py-0.5 bg-primary-muted rounded-sm text-[8px] text-primary border border-primary/10 flex items-center gap-1 font-medium font-tnum">
               Storage: <span className="font-semibold text-primary uppercase">{systemInfo.storage_backend === "postgres" ? "PostgreSQL" : "SQLite"}</span>
             </span>
           )}
         </div>
       </div>
-      <div className="flex items-center space-x-5 text-[10px] font-mono pr-2 uppercase tracking-wider">
-        <Link to="/" className="text-muted hover:text-foreground transition-colors duration-150">Sessions</Link>
-        <Link to="/pricing" className="text-muted hover:text-foreground transition-colors duration-150">Pricing Reference</Link>
+
+      <div className="flex items-center space-x-6 text-[10px] font-mono tracking-wider">
+        <Link to="/" className="text-muted hover:text-foreground transition-colors duration-150 uppercase">
+          Sessions
+        </Link>
+        <Link to="/pricing" className="text-muted hover:text-foreground transition-colors duration-150 uppercase">
+          Pricing
+        </Link>
+        
+        {/* Status Dot */}
+        <div className="flex items-center space-x-1.5 pl-2 border-l border-border">
+          <span className="w-1.5 h-1.5 rounded-full bg-success animate-pulse" />
+          <span className="text-[9px] text-muted font-mono uppercase">Connected</span>
+        </div>
       </div>
     </header>
   );
