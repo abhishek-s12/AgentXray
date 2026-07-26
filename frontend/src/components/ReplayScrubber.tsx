@@ -1,6 +1,6 @@
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import type { EventOut, ReplayEvent, Bookmark as BookmarkType } from "../api/types";
-import { formatDuration } from "../lib/utils";
+import { formatDuration, formatTokens } from "../lib/utils";
 
 interface ReplayScrubberProps {
   unfilteredEvents: EventOut[];
@@ -49,11 +49,18 @@ export default function ReplayScrubber({
     }
   };
 
+  // Find waste events to overlay on the track (red dots)
+  const wasteEvents = unfilteredEvents.filter(
+    (evt) =>
+      (evt.type === "FileRead" && evt.tokens_in && evt.tokens_in > 5000) ||
+      (evt.type === "ToolFinished" && evt.tokens_out && evt.tokens_out > 10000)
+  );
+
   return (
     <div
       tabIndex={0}
       onKeyDown={handleKeyDown}
-      className="bg-card border border-border rounded-sm p-5 flex flex-col space-y-4 font-mono text-xs select-none shadow-sm focus:outline-none focus:border-border-high interactive-hover-transition"
+      className="bg-glass shadow-glow rounded-sm p-5 flex flex-col space-y-4 font-mono text-xs select-none focus:outline-none focus:border-primary transition-all duration-150"
     >
       <div className="flex items-center justify-between text-[10px] text-muted uppercase font-medium tracking-wider">
         <span>Replay Scrubber</span>
@@ -68,7 +75,7 @@ export default function ReplayScrubber({
         {/* Step Back Button */}
         <button
           onClick={onStepBack}
-          className="h-8 w-8 flex items-center justify-center rounded-sm border border-border bg-card/40 hover:bg-card-hover text-foreground cursor-pointer transition-colors active-press-scale interactive-hover-transition"
+          className="h-8 w-8 flex items-center justify-center rounded-sm border border-border bg-card/40 hover:bg-card-hover text-foreground cursor-pointer transition-colors active-press-scale"
           title="Step Backward (Left Arrow)"
         >
           <ChevronLeft className="w-4 h-4" />
@@ -86,7 +93,7 @@ export default function ReplayScrubber({
             className="w-full h-1 bg-border rounded-lg appearance-none cursor-pointer accent-primary focus:outline-none"
           />
 
-          {/* Bookmark markers overlay */}
+          {/* Markers overlay */}
           <div className="absolute inset-x-0 top-1/2 -translate-y-1/2 pointer-events-none h-4">
             {totalDuration > 0 &&
               bookmarks.map((bookmark) => {
@@ -107,13 +114,29 @@ export default function ReplayScrubber({
                   </button>
                 );
               })}
+
+            {/* Waste markers overlay */}
+            {totalDuration > 0 &&
+              wasteEvents.map((evt) => {
+                const pct = ((evt.timestamp - minTime) / totalDuration) * 100;
+                return (
+                  <div
+                    key={`waste-${evt.id}`}
+                    className="absolute w-4 h-4 -translate-x-1/2 top-1/2 -translate-y-1/2 flex items-center justify-center pointer-events-auto cursor-help"
+                    style={{ left: `${pct}%` }}
+                    title={`Context Waste Point: ${evt.type === "FileRead" ? "Large File Read" : "Large Output"} (${formatTokens(evt.tokens_in || evt.tokens_out || 0)} tokens)`}
+                  >
+                    <span className="w-1.5 h-1.5 rounded-full bg-danger border border-background shadow-sm block animate-pulse" />
+                  </div>
+                );
+              })}
           </div>
         </div>
 
         {/* Step Forward Button */}
         <button
           onClick={onStepForward}
-          className="h-8 w-8 flex items-center justify-center rounded-sm border border-border bg-card/40 hover:bg-card-hover text-foreground cursor-pointer transition-colors active-press-scale interactive-hover-transition"
+          className="h-8 w-8 flex items-center justify-center rounded-sm border border-border bg-card/40 hover:bg-card-hover text-foreground cursor-pointer transition-colors active-press-scale"
           title="Step Forward (Right Arrow)"
         >
           <ChevronRight className="w-4 h-4" />

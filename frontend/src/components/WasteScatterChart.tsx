@@ -48,7 +48,7 @@ export default function WasteScatterChart({ files }: WasteScatterChartProps) {
   };
 
   return (
-    <div className="w-full h-80 bg-card border border-border rounded-sm p-5 flex flex-col justify-between shadow-sm">
+    <div className="w-full h-80 bg-glass shadow-glow rounded-sm p-5 flex flex-col justify-between select-none">
       <div className="flex items-center justify-between pb-3 border-b border-border">
         <span className="text-[10px] font-mono uppercase tracking-wider text-muted font-medium">
           Context Waste Map (Cost vs Relevance)
@@ -116,6 +116,21 @@ export default function WasteScatterChart({ files }: WasteScatterChartProps) {
                   fill: "var(--color-danger)",
                   fontSize: 8,
                   position: "insideTopRight",
+                  fontFamily: "var(--font-mono)",
+                }}
+              />
+
+              {/* Vertical line showing cost/size boundary */}
+              <ReferenceLine
+                x={5000}
+                stroke="var(--color-border-high)"
+                strokeDasharray="4 4"
+                strokeWidth={1}
+                label={{
+                  value: "Large File Boundary (5k)",
+                  fill: "var(--color-muted)",
+                  fontSize: 8,
+                  position: "insideTopLeft",
                   fontFamily: "var(--font-mono)",
                 }}
               />
