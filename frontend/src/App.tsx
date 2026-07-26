@@ -47,11 +47,6 @@ export function AppHeader() {
           </span>
         </Link>
 
-        {/* Premium tag */}
-        <span className="text-[8px] tracking-widest font-semibold font-mono uppercase bg-gradient-to-r from-amber-500/10 to-yellow-500/10 text-amber-400 border border-amber-500/20 px-2 py-0.5 rounded-full select-none">
-          PREMIUM
-        </span>
-
         <div className="h-4 w-px bg-border" />
 
         {/* System metadata */}

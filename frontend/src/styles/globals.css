@@ -2,25 +2,25 @@
 
 @theme {
   /* Layered dark surfaces */
-  --color-background: #09090b;      /* Zinc 950 backdrop */
+  --color-background: #050508;      /* Midnight Obsidian backdrop */
   --color-foreground: #fafafa;      /* Zinc 50 primary text */
-  --color-card: #141416;            /* Surface Level 1 */
-  --color-card-hover: #1b1b1f;      /* Surface Level 2 (hover/active state) */
-  --color-elevated: #222227;        /* Surface Level 3 (modals/popups) */
+  --color-card: #0c0b11;            /* Deep Obsidian surface */
+  --color-card-hover: #13111b;      /* Obsidian hover state */
+  --color-elevated: #1b1926;        /* Elevated popups and modals */
   
   /* Borders & dividers */
-  --color-border: #1e1e22;          /* Subtle low-contrast separation border */
-  --color-border-high: #2d2d34;     /* Elevated active border */
-  --color-divider: #1e1e22;
+  --color-border: #171520;          /* Subtle Obsidian-Purple border */
+  --color-border-high: #272335;     /* Highlighted active border */
+  --color-divider: #171520;
 
-  /* Restrained Accent Indigo Palette */
-  --color-primary: #6366f1;         /* Confident Indigo-500 primary */
-  --color-primary-hover: #4f46e5;   /* Indigo-600 */
-  --color-primary-muted: rgba(99, 102, 241, 0.12);
+  /* Restrained Accent Violet Palette */
+  --color-primary: #8b5cf6;         /* Electric Violet primary */
+  --color-primary-hover: #7c3aed;   /* Violet hover */
+  --color-primary-muted: rgba(139, 92, 246, 0.1);
 
   /* Muted secondary texts */
-  --color-muted: #8e909a;           /* zinc-400 equivalent for descriptions */
-  --color-muted-darker: #4f515a;    /* zinc-600 for border outlines and details */
+  --color-muted: #8a8b98;           /* Muted descriptive text */
+  --color-muted-darker: #4a4959;    /* Borders outline and details */
 
   /* Desaturated Muted Severity Colors (low alert fatigue) */
   --color-success: #10b981;
